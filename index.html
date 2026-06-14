@@ -1,0 +1,3271 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>YatırımAI — Oğulcan Eyigün</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" onload="window._chartReady=true;if(window._initChartsCb)window._initChartsCb();" onerror="console.warn('Chart.js yüklenemedi')"></script>
+<style>
+
+:root {
+  --bg0:    #080c10;
+  --bg1:    #0d1219;
+  --bg2:    #111822;
+  --bg3:    #18202e;
+  --bg4:    #1e2838;
+  --bg5:    #253044;
+
+  --border0: rgba(255,255,255,.04);
+  --border1: rgba(255,255,255,.08);
+  --border2: rgba(255,255,255,.14);
+
+  --text0:  #f0f4f8;
+  --text1:  #94a3b8;
+  --text2:  #5a6a82;
+  --text3:  #3a4a60;
+
+  --green:  #22d67a;
+  --green2: #15a85e;
+  --gdim:   rgba(34,214,122,.1);
+  --red:    #ff4d6d;
+  --rdim:   rgba(255,77,109,.1);
+  --gold:   #f0b429;
+  --gdold:  rgba(240,180,41,.1);
+  --blue:   #60a5fa;
+  --bdim:   rgba(96,165,250,.1);
+  --purple: #a78bfa;
+  --pdim:   rgba(167,139,250,.1);
+
+  --accent: #22d67a;
+  --accent2:#15a85e;
+
+  --font:   'Sora', -apple-system, sans-serif;
+  --mono:   'JetBrains Mono', 'Courier New', monospace;
+
+  --r2: 4px;
+  --r4: 8px;
+  --r6: 12px;
+  --r8: 16px;
+
+  --shadow: 0 4px 24px rgba(0,0,0,.4);
+  --shadow2: 0 2px 8px rgba(0,0,0,.3);
+
+  --nav-w: 220px;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { height:100%; }
+body {
+  background: var(--bg0);
+  color: var(--text0);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width:4px; height:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--bg5); border-radius:99px; }
+.shell { display:flex; min-height:100vh; }
+.sidebar {
+  width: var(--nav-w);
+  background: var(--bg1);
+  border-right: 1px solid var(--border0);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 200;
+  transition: transform .25s ease;
+}
+
+.sidebar-brand {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--border0);
+}
+.brand-logo {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .06em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-logo svg { flex-shrink:0; }
+.brand-sub {
+  font-size: 10px;
+  color: var(--text2);
+  margin-top: 3px;
+  letter-spacing: .04em;
+  padding-left: 28px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px;
+}
+
+.nav-group-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 10px 10px 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--r4);
+  color: var(--text1);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all .15s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+.nav-item svg { opacity:.5; flex-shrink:0; transition:opacity .15s; }
+.nav-item:hover { background:var(--bg3); color:var(--text0); }
+.nav-item:hover svg { opacity:.8; }
+.nav-item.active {
+  background: var(--gdim);
+  color: var(--accent);
+  font-weight: 600;
+}
+.nav-item.active svg { opacity:1; }
+.nav-badge {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 9px;
+  background: var(--bg4);
+  color: var(--text2);
+  padding: 2px 6px;
+  border-radius: 99px;
+  font-weight: 500;
+}
+
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid var(--border0);
+}
+.sync-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text2);
+  background: var(--bg2);
+  padding: 7px 12px;
+  border-radius: var(--r4);
+  border: 1px solid var(--border0);
+}
+.sync-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--text3);
+  flex-shrink: 0;
+  transition: background .3s;
+}
+.sync-dot.ok { background: var(--accent); box-shadow:0 0 6px var(--accent); }
+.sync-dot.err { background: var(--red); }
+.sync-dot.loading { background: var(--gold); animation: pulse .8s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+.topbar {
+  display: none;
+  background: var(--bg1);
+  border-bottom: 1px solid var(--border0);
+  padding: 0 16px;
+  height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 150;
+}
+.topbar-brand {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hamburger {
+  background: none;
+  border: none;
+  color: var(--text1);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+.content {
+  margin-left: var(--nav-w);
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-header {
+  background: var(--bg1);
+  border-bottom: 1px solid var(--border0);
+  padding: 0 28px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.page-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text0);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.page-title .breadcrumb {
+  color: var(--text2);
+  font-weight: 400;
+  font-size: 13px;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.content-body {
+  flex: 1;
+  padding: 24px 28px;
+  max-width: 1400px;
+}
+.mod { display:none; }
+.mod.active { display:block; }
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border0);
+  border-radius: var(--r6);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card:hover { border-color: var(--border1); }
+.card-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-title-lg {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text0);
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 16px;
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.metric-card {
+  background: var(--bg2);
+  border: 1px solid var(--border0);
+  border-radius: var(--r6);
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .2s, transform .15s;
+}
+.metric-card:hover { border-color:var(--border1); transform:translateY(-1px); }
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent-color, var(--accent));
+}
+.metric-card.red::before { background: var(--red); }
+.metric-card.gold::before { background: var(--gold); }
+.metric-card.blue::before { background: var(--blue); }
+.metric-card.purple::before { background: var(--purple); }
+.metric-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 8px;
+}
+.metric-val {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text0);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.metric-sub {
+  font-size: 11px;
+  color: var(--text2);
+}
+.metric-delta {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.metric-delta.pos { color: var(--green); }
+.metric-delta.neg { color: var(--red); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: var(--r4);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  border: 1px solid var(--border1);
+  background: transparent;
+  color: var(--text1);
+  white-space: nowrap;
+}
+.btn:hover { background:var(--bg3); color:var(--text0); border-color:var(--border2); }
+.btn:active { transform:scale(.97); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+  font-weight: 600;
+}
+.btn-primary:hover { background:var(--green2); border-color:var(--green2); color:#000; }
+.btn-ghost {
+  border-color: transparent;
+  background: var(--bg3);
+}
+.btn-sm { padding:5px 10px; font-size:11px; }
+.btn-icon { padding:7px; border-radius:var(--r4); }
+.btn-danger { border-color:var(--rdim); color:var(--red); }
+.btn-danger:hover { background:var(--rdim); }
+input, textarea, select {
+  background: var(--bg3);
+  border: 1px solid var(--border1);
+  border-radius: var(--r4);
+  color: var(--text0);
+  font-family: var(--font);
+  font-size: 13px;
+  outline: none;
+  padding: 9px 12px;
+  transition: border-color .15s, background .15s;
+  width: 100%;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  background: var(--bg4);
+}
+input::placeholder { color: var(--text3); }
+select option { background: var(--bg3); }
+label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--text2);
+  display: block;
+  margin-bottom: 5px;
+}
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.col2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.col3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.flex { display:flex; align-items:center; gap:10px; }
+.flex-between { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.tbl-wrap { overflow-x:auto; border-radius:var(--r6); border:1px solid var(--border0); }
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.tbl thead th {
+  background: var(--bg3);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text2);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border1);
+  text-align: left;
+  white-space: nowrap;
+}
+.tbl thead th.r { text-align:right; }
+.tbl tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border0);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text1);
+  vertical-align: middle;
+}
+.tbl tbody td.r { text-align:right; }
+.tbl tbody tr:last-child td { border-bottom:none; }
+.tbl tbody tr:hover td { background:var(--bg3); }
+
+.tbl-name { font-family:var(--font); font-size:13px; font-weight:600; color:var(--text0); }
+.tbl-sub  { font-family:var(--font); font-size:10px; color:var(--text2); margin-top:1px; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  letter-spacing: .03em;
+}
+.tag-green { background:var(--gdim); color:var(--green); }
+.tag-red   { background:var(--rdim); color:var(--red);   }
+.tag-gold  { background:var(--gdold); color:var(--gold); }
+.tag-blue  { background:var(--bdim); color:var(--blue);  }
+.tag-gray  { background:var(--bg4); color:var(--text2);  }
+
+.cur-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  letter-spacing: .04em;
+}
+.cur-tl  { background:var(--bdim); color:var(--blue); }
+.cur-usd { background:var(--gdold); color:var(--gold); }
+.progress-wrap {
+  height: 4px;
+  background: var(--bg4);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+  transition: width .6s ease;
+}
+.overlay-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.8);
+  backdrop-filter: blur(4px);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.overlay-backdrop.open { display:flex; }
+.overlay-box {
+  background: var(--bg2);
+  border: 1px solid var(--border1);
+  border-radius: var(--r8);
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow);
+  animation: slideUp .2s ease;
+}
+@keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+.overlay-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text0);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.overlay-field { margin-bottom: 12px; }
+.overlay-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border0);
+}
+.ai-out {
+  display: none;
+  background: var(--bg3);
+  border: 1px solid var(--border1);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r4);
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text1);
+  margin-top: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--r4);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  border: 1px solid;
+}
+.alert-green { background:var(--gdim); border-color:rgba(34,214,122,.2); color:var(--green); }
+.alert-red   { background:var(--rdim); border-color:rgba(255,77,109,.2);  color:var(--red);  }
+.alert-gold  { background:var(--gdold); border-color:rgba(240,180,41,.2); color:var(--gold); }
+.alert-blue  { background:var(--bdim); border-color:rgba(96,165,250,.2);  color:var(--blue); }
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text2);
+  font-size: 13px;
+}
+.empty-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+  opacity: .4;
+}
+.chart-wrap {
+  position: relative;
+  height: 240px;
+}
+.lookup-row { display:flex; gap:8px; margin-bottom:8px; }
+.lookup-result {
+  background: var(--bg3);
+  border: 1px solid var(--accent);
+  border-radius: var(--r4);
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--green);
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid var(--bg4);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+.sub-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg3);
+  padding: 4px;
+  border-radius: var(--r4);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.sub-tab {
+  background: none;
+  border: none;
+  padding: 6px 14px;
+  border-radius: var(--r2);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .15s;
+}
+.sub-tab.active {
+  background: var(--bg4);
+  color: var(--text0);
+}
+.sub-tab:hover:not(.active) { color:var(--text1); }
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: var(--r6);
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text0);
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity .25s, transform .25s;
+  pointer-events: none;
+  max-width: 90vw;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.toast.show { opacity:1; }
+.divider { height:1px; background:var(--border0); margin:16px 0; }
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto;
+  gap: 16px;
+}
+.dash-wide { grid-column: span 2; }
+.dash-full { grid-column: span 3; }
+
+.portfolio-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border0);
+}
+.portfolio-item:last-child { border-bottom:none; }
+.pf-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--r4);
+  background: var(--bg4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text0);
+  flex-shrink: 0;
+  letter-spacing: .02em;
+}
+.pf-info { flex:1; min-width:0; }
+.pf-name { font-size:13px; font-weight:600; color:var(--text0); }
+.pf-sub  { font-size:10px; color:var(--text2); margin-top:1px; }
+.pf-right { text-align:right; flex-shrink:0; }
+.pf-val  { font-family:var(--mono); font-size:13px; font-weight:600; color:var(--text0); }
+.pf-chg  { font-family:var(--mono); font-size:10px; margin-top:1px; }
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.legend-lbl { color:var(--text1); flex:1; }
+.legend-val { font-family:var(--mono); color:var(--text0); font-size:11px; }
+.analiz-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.analiz-input-row input {
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--bg3);
+  border: 1px solid var(--border1);
+}
+.analiz-options-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.quick-symbols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.sym-chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--r2);
+  background: var(--bg4);
+  border: 1px solid var(--border1);
+  color: var(--text1);
+  cursor: pointer;
+  transition: all .15s;
+}
+.sym-chip:hover { background:var(--gdim); border-color:var(--accent); color:var(--accent); }
+.fiyat-panel { display:none; }
+.fiyat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border0);
+}
+.fiyat-row:last-child { border-bottom:none; }
+.fiyat-sym { font-family:var(--mono); font-weight:700; font-size:13px; color:var(--text0); width:80px; flex-shrink:0; }
+.fiyat-name { font-size:11px; color:var(--text2); flex:1; }
+.fiyat-inp { max-width:140px; }
+.gecmis-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border0);
+  font-size: 12px;
+}
+.gecmis-row:last-child { border-bottom:none; }
+[data-en] { display:none; }
+html[data-lang="en"] [data-tr] { display:none; }
+html[data-lang="en"] [data-en] { display:initial; }
+.mobile-nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  z-index: 190;
+}
+
+@media (max-width: 900px) {
+  :root { --nav-w: 0px; }
+  .sidebar {
+    transform: translateX(-220px);
+    width: 220px;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .mobile-nav-overlay.open { display:block; }
+  .content { margin-left: 0; }
+  .topbar { display:flex; }
+  .content-header { display:none; }
+  .content-body { padding:16px; }
+  .dashboard-grid { grid-template-columns:1fr; }
+  .dash-wide, .dash-full { grid-column:span 1; }
+  .analiz-options-row { grid-template-columns:1fr; }
+  .g2, .g3, .g4, .col2, .col3 { grid-template-columns:1fr 1fr; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  input, textarea, select { font-size:16px; }
+  .overlay-backdrop { padding:0; align-items:flex-end; }
+  .overlay-box { border-radius:var(--r8) var(--r8) 0 0; max-height:90vh; overflow-y:auto; }
+  .tbl thead th, .tbl tbody td { padding:8px 10px; font-size:10px; }
+}
+@media (max-width:480px) {
+  .g2,.g3,.g4,.col2,.col3 { grid-template-columns:1fr; }
+  .metrics-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- Mobile nav overlay -->
+<div class="mobile-nav-overlay" id="mob-overlay" onclick="closeSidebar()"></div>
+
+<div class="shell">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-logo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+      </svg>
+      YATIRIM.AI
+    </div>
+    <div class="brand-sub" id="user-sub">Oğulcan Eyigün</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group-label" data-tr>Genel Bakış</div>
+    <div class="nav-group-label" data-en>Overview</div>
+    <button class="nav-item active" onclick="showMod('dashboard')" id="nav-dashboard">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span data-tr>Dashboard</span><span data-en>Dashboard</span>
+    </button>
+    <button class="nav-item" onclick="showMod('portfoy')" id="nav-portfoy">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <span data-tr>Portföy</span><span data-en>Portfolio</span>
+    </button>
+
+    <div class="nav-group-label" style="margin-top:8px" data-tr>Analiz</div>
+    <div class="nav-group-label" style="margin-top:8px" data-en>Analysis</div>
+    <button class="nav-item" onclick="showMod('analiz')" id="nav-analiz">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span data-tr>Hisse Analizi</span><span data-en>Stock Analysis</span>
+    </button>
+    <button class="nav-item" onclick="showMod('karar')" id="nav-karar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <span data-tr>Karar AI</span><span data-en>Decision AI</span>
+    </button>
+    <button class="nav-item" onclick="showMod('makro')" id="nav-makro">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      <span data-tr>Makro</span><span data-en>Macro</span>
+    </button>
+
+    <div class="nav-group-label" style="margin-top:8px" data-tr>Planlama</div>
+    <div class="nav-group-label" style="margin-top:8px" data-en>Planning</div>
+    <button class="nav-item" onclick="showMod('projeksiyon')" id="nav-projeksiyon">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+      <span data-tr>Projeksiyon</span><span data-en>Projection</span>
+    </button>
+    <button class="nav-item" onclick="showMod('hedef_dagilim')" id="nav-hedef_dagilim">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span data-tr>Hedef Dağılım</span><span data-en>Target Allocation</span>
+    </button>
+    <button class="nav-item" onclick="showMod('reel')" id="nav-reel">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span data-tr>Reel Getiri</span><span data-en>Real Returns</span>
+    </button>
+
+    <div class="nav-group-label" style="margin-top:8px" data-tr>Takip</div>
+    <div class="nav-group-label" style="margin-top:8px" data-en>Tracking</div>
+    <button class="nav-item" onclick="showMod('gecmis')" id="nav-gecmis">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span data-tr>İşlem Geçmişi</span><span data-en>Trade History</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sync-pill">
+      <div class="sync-dot loading" id="sync-dot"></div>
+      <span id="sync-status" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Yerel mod</span>
+      <button onclick="supabasePull()" style="background:none;border:none;color:var(--text2);cursor:pointer;padding:2px" title="Sync">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <button class="btn btn-sm btn-ghost" style="flex:1;justify-content:center" onclick="toggleLang()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span id="lang-label">EN</span>
+      </button>
+      <button class="btn btn-sm btn-ghost" style="flex:1;justify-content:center" onclick="portfolyoDısaAktar()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-tr>Dışa</span><span data-en>Export</span>
+      </button>
+      <label class="btn btn-sm btn-ghost" style="flex:1;justify-content:center;cursor:pointer;margin:0">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span data-tr>İçe</span><span data-en>Import</span>
+        <input type="file" id="import-input" accept=".json" style="display:none" onchange="portfolyoIceriAktar(this)"/>
+      </label>
+    </div>
+    <div style="margin-top:8px;display:flex;justify-content:space-between;font-size:10px;color:var(--text3)">
+      <span id="usd-tl-badge">USD/TL —</span>
+      <span id="clock">—</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<div class="content">
+
+  <!-- Mobile topbar -->
+  <div class="topbar">
+    <button class="hamburger" onclick="openSidebar()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="topbar-brand">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      YATIRIM.AI
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="sync-dot loading" id="sync-dot-mob" style="width:7px;height:7px;border-radius:50%"></div>
+      <span style="font-size:11px;color:var(--text2)" id="usd-mob">—</span>
+    </div>
+  </div>
+
+  <!-- Desktop content header -->
+  <div class="content-header">
+    <div class="page-title" id="page-title-bar">
+      <span data-tr>Dashboard</span><span data-en>Dashboard</span>
+    </div>
+    <div class="header-right">
+      <span style="font-family:var(--mono);font-size:12px;color:var(--text2)" id="header-usd">USD/TL —</span>
+      <button class="btn btn-sm" onclick="fetchFiyatlar(true)" id="pf-refresh-btn">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        <span data-tr>Güncelle</span><span data-en>Refresh</span>
+      </button>
+      <button class="btn btn-sm btn-primary" onclick="openEkle()">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-tr>Varlık Ekle</span><span data-en>Add Asset</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="content-body">
+
+  <!-- ═══ VARLIK EKLEME OVERLAY ═══ -->
+  <div class="overlay-backdrop" id="overlay">
+    <div class="overlay-box">
+      <div class="overlay-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span id="ov-title" data-tr>Varlık Ekle</span>
+      </div>
+      <div class="overlay-field">
+        <label data-tr>Sembol</label><label data-en>Symbol</label>
+        <div class="lookup-row">
+          <input type="text" id="ov-sembol" placeholder="GARAN, NVDA, TUPRS..." style="text-transform:uppercase;font-weight:600;font-size:15px"/>
+          <button class="btn btn-sm btn-primary" onclick="fiyatSorgula()" id="ov-lookup-btn" data-tr>Sorgula</button>
+        </div>
+        <div class="lookup-result" id="ov-lookup-result"></div>
+      </div>
+      <div class="overlay-field">
+        <label data-tr>İsim</label><label data-en>Name</label>
+        <input type="text" id="ov-isim" placeholder="Garanti Bankası"/>
+      </div>
+      <div class="col2">
+        <div class="overlay-field">
+          <label data-tr>Para Birimi</label><label data-en>Currency</label>
+          <select id="ov-para" onchange="onParaDegis()">
+            <option value="TL">TL — BIST, Altın, Fon</option>
+            <option value="USD">USD — US Stocks, ETF</option>
+          </select>
+        </div>
+        <div class="overlay-field">
+          <label data-tr>Kategori</label><label data-en>Category</label>
+          <select id="ov-kat">
+            <optgroup label="Türkiye Borsası">
+              <option value="bist">BIST Hisse</option>
+              <option value="bist_etf">BIST ETF</option>
+            </optgroup>
+            <optgroup label="Fon">
+              <option value="altin_fon">Altın Fonu</option>
+              <option value="nakit">Para Piyasası</option>
+              <option value="karma_fon">Karma Fon</option>
+              <option value="hisse_fon">Hisse Fonu</option>
+            </optgroup>
+            <optgroup label="Yabancı">
+              <option value="yabanci">ABD / Yabancı</option>
+            </optgroup>
+            <optgroup label="Diğer">
+              <option value="altin">Gram Altın</option>
+              <option value="doviz">Döviz / Eurobond</option>
+              <option value="diger">Diğer</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div class="col3">
+        <div class="overlay-field">
+          <label id="ov-fiyat-lbl" data-tr>Güncel Fiyat</label>
+          <input type="number" id="ov-fiyat" step="0.0001" placeholder="0.00" oninput="ovHesapla()"/>
+        </div>
+        <div class="overlay-field">
+          <label data-tr>Adet</label><label data-en>Quantity</label>
+          <input type="number" id="ov-adet" step="0.0001" placeholder="0.0000" oninput="ovHesapla()"/>
+        </div>
+        <div class="overlay-field">
+          <label data-tr>Toplam Harcama</label><label data-en>Total Cost</label>
+          <input type="number" id="ov-toplam" step="0.01" placeholder="opsiyonel" oninput="ovToplamHesapla()"/>
+        </div>
+      </div>
+      <div class="overlay-field">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <label style="margin:0" id="ov-mal-lbl" data-tr>Alış Maliyeti (birim)</label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;margin:0;text-transform:none;font-size:11px;font-weight:400;color:var(--text2)">
+            <input type="checkbox" id="ov-guncel-fiyat" onchange="ovGuncelFiyat()" style="width:auto;accent-color:var(--accent)"/>
+            <span data-tr>Güncel fiyattan aldım</span>
+          </label>
+        </div>
+        <input type="number" id="ov-maliyet" step="0.0001" placeholder="0.00" oninput="ovHesapla()"/>
+      </div>
+      <div id="ov-ozet" style="display:none;background:var(--bg3);border-radius:var(--r4);padding:10px 14px;font-family:var(--mono);font-size:11px;color:var(--text1);margin-bottom:8px"></div>
+      <div id="ov-usd-info" class="alert alert-gold" style="display:none;font-size:11px">
+        USD varlık: değer USD olarak saklanır, TL karşılığı anlık kura göre hesaplanır.
+      </div>
+      <div class="overlay-actions">
+        <button class="btn" onclick="closeOverlay()" data-tr>İptal</button>
+        <button class="btn btn-primary" onclick="kaydetVarlik()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span data-tr>Kaydet</span><span data-en>Save</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- İşlem overlay -->
+  <div class="overlay-backdrop" id="islem-overlay">
+    <div class="overlay-box">
+      <div class="overlay-title" data-tr>İşlem Kaydet</div>
+      <div class="col2" style="margin-bottom:10px">
+        <div class="overlay-field">
+          <label data-tr>İşlem Tipi</label>
+          <select id="is-tip">
+            <option value="al" data-tr>AL</option>
+            <option value="sat" data-tr>SAT</option>
+            <option value="temttu">Temettü</option>
+            <option value="ekle" data-tr>Fon Ekle</option>
+          </select>
+        </div>
+        <div class="overlay-field">
+          <label data-tr>Tarih</label>
+          <input type="date" id="is-tarih"/>
+        </div>
+      </div>
+      <div class="col2" style="margin-bottom:10px">
+        <div class="overlay-field">
+          <label data-tr>Sembol</label>
+          <input type="text" id="is-sembol" style="text-transform:uppercase" placeholder="GARAN"/>
+        </div>
+        <div class="overlay-field">
+          <label data-tr>Para Birimi</label>
+          <select id="is-para"><option value="TL">TL</option><option value="USD">USD</option></select>
+        </div>
+      </div>
+      <div class="col3" style="margin-bottom:10px">
+        <div class="overlay-field">
+          <label data-tr>Adet</label>
+          <input type="number" id="is-adet" step="0.0001" oninput="isHesapla()"/>
+        </div>
+        <div class="overlay-field">
+          <label data-tr>Birim Fiyat</label>
+          <input type="number" id="is-fiyat" step="0.01" oninput="isHesapla()"/>
+        </div>
+        <div class="overlay-field">
+          <label data-tr>Toplam</label>
+          <input type="number" id="is-toplam" readonly style="opacity:.6"/>
+        </div>
+      </div>
+      <div class="overlay-field">
+        <label data-tr>Not</label>
+        <input type="text" id="is-not" placeholder="Neden aldım / sattım..."/>
+      </div>
+      <div class="overlay-actions">
+        <button class="btn" onclick="closeIslem()" data-tr>İptal</button>
+        <button class="btn btn-primary" onclick="kaydetIslem()" data-tr>Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       DASHBOARD
+  ═══════════════════════════════════════════ -->
+  <section id="dashboard" class="mod active">
+    <div class="metrics-grid" id="dash-metrics"></div>
+
+    <div class="dashboard-grid">
+      <!-- Portföy özeti -->
+      <div class="card dash-wide">
+        <div class="flex-between" style="margin-bottom:16px">
+          <div class="card-title" style="margin:0" data-tr>Portföy Dağılımı</div>
+          <button class="btn btn-sm" onclick="showMod('portfoy')" data-tr>Tümünü gör →</button>
+        </div>
+        <div id="dash-pf-list"></div>
+      </div>
+
+      <!-- Dağılım pie -->
+      <div class="card">
+        <div class="card-title" data-tr>Kategori Dağılımı</div>
+        <div style="height:160px;position:relative"><canvas id="dash-pie"></canvas></div>
+        <div class="donut-legend" id="dash-legend" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Hedefe ilerleme -->
+      <div class="card dash-wide" id="tarihce-kart" style="display:none">
+        <div class="card-title" data-tr>Portföy Gelişimi</div>
+        <div style="height:180px;position:relative"><canvas id="tarihce-chart"></canvas></div>
+      </div>
+      <div class="card dash-wide">
+        <div class="card-title" data-tr>Hedefe İlerleme — 3.000.000 TL</div>
+        <div id="dash-hedef-bar"></div>
+      </div>
+
+      <!-- Hızlı analiz -->
+      <div class="card">
+        <div class="card-title" data-tr>Hızlı Analiz</div>
+        <div class="analiz-input-row">
+          <input type="text" id="dash-sembol" placeholder="NVDA" style="text-transform:uppercase;font-size:16px;font-weight:600"/>
+          <button class="btn btn-primary btn-sm" onclick="dashHizliAnaliz()" data-tr>Analiz</button>
+        </div>
+        <div class="quick-symbols">
+          <span class="sym-chip" onclick="document.getElementById('dash-sembol').value='GARAN'">GARAN</span>
+          <span class="sym-chip" onclick="document.getElementById('dash-sembol').value='NVDA'">NVDA</span>
+          <span class="sym-chip" onclick="document.getElementById('dash-sembol').value='TUPRS'">TUPRS</span>
+          <span class="sym-chip" onclick="document.getElementById('dash-sembol').value='QQQ'">QQQ</span>
+          <span class="sym-chip" onclick="document.getElementById('dash-sembol').value='EREGL'">EREGL</span>
+        </div>
+        <div class="ai-out" id="dash-analiz-out" style="font-size:12px;max-height:200px;overflow-y:auto"></div>
+      </div>
+
+      <!-- Son işlemler -->
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:12px">
+          <div class="card-title" style="margin:0" data-tr>Son İşlemler</div>
+          <button class="btn btn-sm" onclick="showMod('gecmis')" data-tr>Tümü →</button>
+        </div>
+        <div id="dash-son-islemler">
+          <div class="empty-state" style="padding:24px">
+            <div class="empty-icon">📋</div>
+            <span data-tr>İşlem yok</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notlar -->
+      <div class="card">
+        <div class="card-title" data-tr>Yatırım Notları</div>
+        <textarea id="notlar" placeholder="Strateji, takip listesi..." style="height:100px;resize:none" oninput="saveNotes()"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PORTFÖY
+  ═══════════════════════════════════════════ -->
+  <section id="portfoy" class="mod">
+    <div class="flex-between" style="margin-bottom:16px;flex-wrap:wrap;gap:8px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="btn btn-sm" onclick="fetchFiyatlar(true)" id="pf-refresh-btn2">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          <span data-tr>Fiyat Güncelle</span>
+        </button>
+        <button class="btn btn-sm" onclick="toggleFiyatPanel()" id="fiyat-panel-btn">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span data-tr>Manuel Fiyat</span>
+        </button>
+        <span style="font-size:11px;color:var(--text3)" id="last-refresh">—</span>
+      </div>
+      <button class="btn btn-sm btn-primary" onclick="openEkle()">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-tr>Varlık Ekle</span>
+      </button>
+    </div>
+
+    <!-- Manuel fiyat paneli -->
+    <div id="fiyat-panel" class="fiyat-panel">
+      <div class="card" style="border-color:rgba(240,180,41,.2)">
+        <div class="flex-between" style="margin-bottom:12px">
+          <div class="card-title" style="margin:0;color:var(--gold)" data-tr>Manuel Fiyat Güncelleme</div>
+          <button class="btn btn-sm" onclick="tumFiyatSorgula()" id="tum-fiyat-btn" data-tr>Tümünü Güncelle</button>
+        </div>
+        <div id="manuel-fiyat-satirlari"></div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btn-primary btn-sm" onclick="kaydetManuelFiyatlar()" data-tr>Fiyatları Kaydet</button>
+          <button class="btn btn-sm" onclick="toggleFiyatPanel()" data-tr>Kapat</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-grid" id="pf-metrikler"></div>
+
+    <div class="g2" style="margin-bottom:16px">
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title" data-tr>Kategori Dağılımı</div>
+        <div class="chart-wrap" style="height:220px"><canvas id="pf-pie"></canvas></div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title" data-tr>Risk & Performans</div>
+        <div id="pf-risk-score"></div><div id="risk-score" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" data-tr>Varlıklar</div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th data-tr>Varlık</th>
+              <th data-tr>Kategori</th>
+              <th class="r" data-tr>Güncel Fiyat</th>
+              <th class="r" data-tr>Adet</th>
+              <th class="r" data-tr>Değer</th>
+              <th class="r" data-tr>Maliyet</th>
+              <th class="r" data-tr>K/Z</th>
+              <th class="r" data-tr>Ağırlık</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="pf-tbody"></tbody></table></div>
+        </table>
+      </div>
+      <div class="empty-state" id="pf-empty" style="display:none">
+        <div class="empty-icon">📊</div>
+        <p data-tr style="margin-bottom:12px">Portföyünüz boş. İlk varlığınızı ekleyin.</p>
+        <button class="btn btn-primary" onclick="openEkle()" data-tr>Varlık Ekle</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:4px">
+        <div class="card-title" style="margin:0" data-tr>Hedefe İlerleme</div>
+      </div>
+      <div id="hedef-row"></div>
+    </div>
+
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:12px">
+        <div class="card-title" style="margin:0" data-tr>Portföy Değerlendirmesi</div>
+      </div>
+      <button class="btn btn-primary" id="pf-ai-btn" onclick="portfoyDegerlendir()" style="width:100%;justify-content:center" data-tr>AI ile Değerlendir</button>
+      <div class="ai-out" id="pf-ai-out"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       ANALİZ
+  ═══════════════════════════════════════════ -->
+  <section id="analiz" class="mod">
+    <div class="card">
+      <div class="card-title-lg" data-tr>Hisse / ETF Analizi</div>
+      <div class="analiz-input-row">
+        <input type="text" id="a-sembol" placeholder="GARAN, NVDA, TUPRS..." style="text-transform:uppercase;font-size:16px;font-weight:600" oninput="aBaglamTemizle()"/>
+        <button class="btn btn-primary" id="a-lookup-btn" onclick="analizSorgula()" data-tr>Sorgula</button>
+      </div>
+      <div class="lookup-result" id="a-lookup-result"></div>
+      <div class="quick-symbols" style="margin-bottom:16px">
+        <span class="sym-chip" onclick="ornek('GARAN')">GARAN</span>
+        <span class="sym-chip" onclick="ornek('NVDA')">NVDA</span>
+        <span class="sym-chip" onclick="ornek('TUPRS')">TUPRS</span>
+        <span class="sym-chip" onclick="ornek('QQQ')">QQQ</span>
+        <span class="sym-chip" onclick="ornek('EREGL')">EREGL</span>
+        <span class="sym-chip" onclick="ornek('ASELS')">ASELS</span>
+      </div>
+      <button class="btn btn-primary" id="a-btn" onclick="analizYap()" style="width:100%;justify-content:center;padding:12px" data-tr>Analiz Yap</button>
+
+      <!-- Collapsible options -->
+      <div style="margin-top:14px">
+        <button onclick="toggleAnalizOpts(this)" style="background:none;border:none;color:var(--text3);font-size:11px;cursor:pointer;padding:0;display:flex;align-items:center;gap:5px">
+          <svg id="analiz-opts-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span data-tr>Gelişmiş seçenekler</span>
+        </button>
+        <div id="analiz-opts" style="display:none;margin-top:10px">
+          <div class="analiz-options-row">
+            <div>
+              <label data-tr>Analiz Tipi</label>
+              <select id="a-tip" onchange="aBaglamOlustur()">
+                <option value="kapsamli" data-tr>Kapsamlı</option>
+                <option value="teknik" data-tr>Teknik</option>
+                <option value="temel" data-tr>Temel</option>
+                <option value="risk_odul" data-tr>Risk/Ödül</option>
+                <option value="karsilastir" data-tr>Karşılaştırma</option>
+              </select>
+            </div>
+            <div>
+              <label data-tr>Vade</label>
+              <select id="a-vade" onchange="aBaglamOlustur()">
+                <option value="kisa" data-tr>Kısa (1–4 hafta)</option>
+                <option value="orta" selected data-tr>Orta (1–3 ay)</option>
+                <option value="uzun" data-tr>Uzun (6+ ay)</option>
+              </select>
+            </div>
+            <div>
+              <label data-tr>Risk Toleransı</label>
+              <select id="a-risk" onchange="aBaglamOlustur()">
+                <option value="dusuk" data-tr>Düşük</option>
+                <option value="orta" selected data-tr>Orta</option>
+                <option value="yuksek" data-tr>Yüksek</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label data-tr>Bağlam</label>
+            <textarea id="a-bagiam" placeholder="Sorgulayınca otomatik dolar..." style="height:70px"></textarea>
+          </div>
+          <select id="a-portfoy" style="display:none">
+            <option value="yok">yok</option>
+            <option value="var">var</option>
+            <option value="dusunuyorum">dusunuyorum</option>
+          </select>
+        </div>
+      </div>
+      <div class="ai-out" id="a-out"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title-lg" data-tr>Portföy Değerlendirmesi</div>
+      <p style="font-size:12px;color:var(--text2);margin-bottom:12px" data-tr>Güncel makro verilerle portföyünü analiz et.</p>
+      <button class="btn btn-primary" id="pf-ai-btn2" onclick="portfoyDegerlendir2()" style="width:100%;justify-content:center" data-tr>Portföyü Değerlendir</button>
+      <div class="ai-out" id="pf-ai-out2"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       KARAR AI
+  ═══════════════════════════════════════════ -->
+  <section id="karar" class="mod">
+    <div class="card">
+      <div class="card-title-lg" data-tr>Karar AI — Yatırım Danışmanı</div>
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="kararTab(this,'giris')" data-tr>Giriş Kararı</button>
+        <button class="sub-tab" onclick="kararTab(this,'cikis')" data-tr>Çıkış Kararı</button>
+        <button class="sub-tab" onclick="kararTab(this,'kriz')" data-tr>Kriz Senaryosu</button>
+        <button class="sub-tab" onclick="kararTab(this,'dagilim')" data-tr>Portföy Dağılımı</button>
+        <button class="sub-tab" onclick="kararTab(this,'psikoloji')" data-tr>Yatırım Psikolojisi</button>
+      </div>
+      <label id="k-aciklama" data-tr>Durumunu anlat</label>
+      <textarea id="k-metin" placeholder="NVDA almayı düşünüyorum, mevcut fiyat..." style="height:120px;margin-bottom:12px"></textarea>
+      <button class="btn btn-primary" id="k-btn" onclick="kararAI()" style="width:100%;justify-content:center" data-tr>Değerlendir</button>
+      <div class="ai-out" id="k-out"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       MAKRO
+  ═══════════════════════════════════════════ -->
+  <section id="makro" class="mod">
+    <div class="flex-between" style="margin-bottom:16px">
+      <div></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:11px;color:var(--text3)" id="m-freshness">—</span>
+        <button class="btn btn-sm btn-primary" id="m-refresh-btn" onclick="fetchLiveMakro(true)" data-tr>Canlı Veri Çek</button>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title" data-tr>Türkiye Makro</div>
+        <div id="tr-makro"></div>
+      </div>
+      <div class="card">
+        <div class="card-title" data-tr>Küresel Makro</div>
+        <div id="kuresel-makro"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" data-tr>Risk Haritası & Yorum</div>
+      <canvas id="m-chart" style="display:none"></canvas>
+      <div id="risk-harita"></div>
+      <button class="btn btn-primary btn-sm" onclick="renderMakroAI()" style="margin-top:10px" data-tr>AI Yorumu</button>
+      <div class="ai-out" id="m-out"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PROJEKSİYON
+  ═══════════════════════════════════════════ -->
+  <section id="projeksiyon" class="mod">
+    <div class="g2">
+      <div class="card">
+        <div class="card-title" data-tr>Parametre Gir</div>
+        <div class="col2" style="margin-bottom:10px">
+          <div><label data-tr>Aylık Katkı (TL)</label><input type="number" id="p-aylik" value="5000" oninput="debouncedProj()"/></div>
+          <div><label data-tr>Yıllık Zam (%)</label><input type="number" id="p-zam" value="20" oninput="debouncedProj()"/></div>
+        </div>
+        <div class="col3" style="margin-bottom:10px">
+          <div><label data-tr>Kötümser (%)</label><input type="number" id="p-g1" value="5" oninput="debouncedProj()"/></div>
+          <div><label data-tr>Gerçekçi (%)</label><input type="number" id="p-g2" value="15" oninput="debouncedProj()"/></div>
+          <div><label data-tr>İyimser (%)</label><input type="number" id="p-g3" value="25" oninput="debouncedProj()"/></div>
+        </div>
+        <div><label data-tr>Projeksiyon (yıl)</label><input type="number" id="p-yil" value="10" oninput="debouncedProj()"/></div>
+      </div>
+      <div class="card">
+        <div class="card-title" data-tr>Senaryo Sonuçları</div>
+        <div class="metrics-grid" id="p-metrikler" style="margin-bottom:0"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" data-tr>Büyüme Grafiği</div>
+      <div class="chart-wrap"><canvas id="p-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title" data-tr>Yıllık Tablo</div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th data-tr>Yıl</th>
+            <th class="r" data-tr>Kötümser</th>
+            <th class="r" data-tr>Gerçekçi</th>
+            <th class="r" data-tr>İyimser</th>
+            <th class="r" data-tr>Aylık Katkı</th>
+          </tr></thead>
+          <tbody id="p-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Hedef simülatörü -->
+    <div class="card">
+      <div class="card-title" data-tr>Hedefe Ne Zaman Ulaşırım?</div>
+      <div class="col2" style="margin-bottom:12px">
+        <div><label data-tr>Hedef (TL)</label><input type="number" id="sim-hedef" value="3000000" oninput="renderSimulator()"/></div>
+        <div>
+          <label data-tr>Getiri Senaryosu</label>
+          <select id="sim-getiri" onchange="renderSimulator()">
+            <option value="5" data-tr>Kötümser — %5</option>
+            <option value="15" selected data-tr>Gerçekçi — %15</option>
+            <option value="25" data-tr>İyimser — %25</option>
+          </select>
+        </div>
+      </div>
+      <div class="metrics-grid" id="sim-sonuc"></div>
+    </div>
+    <div class="card">
+      <button class="btn btn-primary" id="p-ai-btn" onclick="projAI()" style="width:100%;justify-content:center" data-tr>Bu Planı AI Değerlendirsin</button>
+      <div class="ai-out" id="p-out"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       HEDEF DAĞILIM
+  ═══════════════════════════════════════════ -->
+  <section id="hedef_dagilim" class="mod">
+    <div class="card">
+      <div class="card-title" data-tr>Hedef Dağılım Ayarla</div>
+      <p style="font-size:12px;color:var(--text2);margin-bottom:14px" data-tr>Her kategori için hedef yüzdeyi gir. Toplam %100 olmalı.</p>
+      <div id="hedef-inputs"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <span id="hedef-toplam-label" style="font-size:12px;font-weight:600"></span>
+        <button class="btn btn-primary btn-sm" onclick="kaydetHedef()" data-tr>Hedefi Kaydet</button>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="card-title" data-tr>Hedef</div><div style="height:200px"><canvas id="hedef-pie"></canvas></div></div>
+      <div class="card"><div class="card-title" data-tr>Gerçek</div><div style="height:200px"><canvas id="gercek-pie"></canvas></div></div>
+    </div>
+    <div class="card"><div class="card-title" data-tr>Sapma Analizi</div><div id="hedef-sapma"></div></div>
+    <div class="card">
+      <div class="card-title" data-tr>Bu Ay Nasıl Dengele?</div>
+      <div id="hedef-oneri"></div>
+      <div class="alert alert-gold" style="margin-top:10px;font-size:11px" data-tr>Öneri: satış yerine yeni alımları az olan tarafa yönlendir.</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       REEL GETİRİ
+  ═══════════════════════════════════════════ -->
+  <section id="reel" class="mod">
+    <div class="card">
+      <div class="card-title" data-tr>Enflasyon Parametreleri</div>
+      <div class="col3">
+        <div><label data-tr>Yıllık Enflasyon (%)</label><input type="number" id="reel-enflasyon" value="34" step="0.5" oninput="renderReel()"/></div>
+        <div><label data-tr>Referans Yıl</label><input type="number" id="reel-yil" value="2025" oninput="renderReel()"/></div>
+        <div><label data-tr>Geçen Ay Sayısı</label><input type="number" id="reel-ay" value="12" min="1" max="120" oninput="renderReel()"/></div>
+      </div>
+    </div>
+    <div class="metrics-grid" id="reel-metrikler"></div>
+    <div class="card">
+      <div class="card-title" data-tr>Nominal vs Reel Getiri</div>
+      <div class="chart-wrap"><canvas id="reel-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title" data-tr>Varlık Bazında Reel Getiri</div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th data-tr>Varlık</th>
+            <th class="r" data-tr>Maliyet</th>
+            <th class="r" data-tr>Güncel</th>
+            <th class="r" data-tr>Nominal</th>
+            <th class="r" data-tr>Enflasyon</th>
+            <th class="r" data-tr>Reel</th>
+            <th class="r" data-tr>Durum</th>
+          </tr></thead>
+          <tbody id="reel-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       GEÇMİŞ
+  ═══════════════════════════════════════════ -->
+  <section id="gecmis" class="mod">
+    <div class="flex-between" style="margin-bottom:16px">
+      <div></div>
+      <button class="btn btn-sm btn-primary" onclick="openIslem()">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-tr>İşlem Kaydet</span>
+      </button>
+    </div>
+    <div class="metrics-grid" id="gecmis-metrikler"></div>
+    <div class="card" id="gecmis-tablo-kart" style="display:none">
+      <div class="flex-between" style="margin-bottom:12px">
+        <div class="card-title" style="margin:0" data-tr>Tüm İşlemler</div>
+        <select id="gecmis-filtre" onchange="renderGecmis()" style="width:auto;font-size:11px;padding:4px 8px">
+          <option value="" data-tr>Tüm Varlıklar</option>
+        </select>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th data-tr>Tarih</th><th data-tr>Tip</th><th data-tr>Sembol</th>
+            <th class="r" data-tr>Adet</th><th class="r" data-tr>Birim</th>
+            <th class="r" data-tr>Toplam</th><th data-tr>Not</th><th></th>
+          </tr></thead>
+          <tbody id="gecmis-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" id="gecmis-analiz-kart" style="display:none">
+      <div class="card-title" data-tr>Davranışsal Analiz</div>
+      <div id="gecmis-analiz"></div>
+    </div>
+    <div class="empty-state" id="gecmis-empty" style="display:none">
+      <div class="empty-icon">📋</div>
+      <span data-tr>Henüz işlem kaydedilmedi.</span>
+    </div>
+  </section>
+
+  </div><!-- content-body -->
+</div><!-- content -->
+</div><!-- shell -->
+
+<script>
+'use strict';
+
+const IS_NETLIFY = typeof window !== 'undefined' &&
+  window.location.hostname !== 'claude.ai' &&
+  !window.location.hostname.includes('anthropic') &&
+  window.location.hostname !== '' &&
+  window.location.hostname !== 'localhost';
+
+function $id(id){return document.getElementById(id)}
+function setHtml(id,s){const e=$id(id);if(e)e.innerHTML=s}
+function setStyle(id,p,v){const e=$id(id);if(e)e.style[p]=v}
+function setDisabled(id,v){const e=$id(id);if(e)e.disabled=v}
+
+function parseNum(s) {
+  if (s === null || s === undefined || s === '') return NaN;
+  s = String(s).trim();
+  const hasDot   = s.includes('.');
+  const hasComma = s.includes(',');
+  if (hasDot && hasComma) {
+    if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else {
+      s = s.replace(/,/g, '');
+    }
+  } else if (hasComma && !hasDot) {
+    const parts = s.split(',');
+    if (parts.length === 2 && parts[1].length <= 4) {
+      s = s.replace(',', '.');
+    } else {
+      s = s.replace(/,/g, '');
+    }
+  } else if (hasDot && !hasComma) {
+    const parts = s.split('.');
+    if (parts.length > 2) {
+      s = s.replace(/\./g, '');
+    } else if (parts.length === 2 && parts[1].length === 3 && parts[0].length >= 1 && parts[0] !== '0') {
+      s = s.replace('.', '');
+    }
+  }
+  return parseFloat(s);
+}
+
+const HEDEF_TL  = 3_000_000;
+const LS_PF     = 'pf_data';   // sabit key — artık versiyonlanmıyor
+const LS_NOTES  = 'pf_notes';
+const LS_PRICES = 'pf_prices';
+const LS_USDTL  = 'pf_usdtl';
+const LS_ISLEMLER = 'pf_islemler_v1';
+const LS_HEDEF    = 'pf_hedef_dagilim';
+const MODEL     = 'claude-sonnet-4-20250514';
+const CAT_COLORS = {bist:'#3fb950',yabanci:'#58a6ff',altin:'#d29922',nakit:'#8b949e'};
+const EXTRA_COLORS = ['#a371f7','#f85149','#e3b341','#79c0ff','#56d364'];
+const PRICE_TTL = 30*60*1000;
+const MAKRO_TTL = 10 * 60 * 1000;
+
+(function migrate() {
+  const OLD_KEYS = ['pf_data_v4','pf_data_v2','pf_data_v3','pf_data_v1'];
+  if (localStorage.getItem('pf_data')) return; // yeni key zaten var, gerek yok
+  for (const k of OLD_KEYS) {
+    const v = localStorage.getItem(k);
+    if (v && v !== 'null') {
+      try {
+        const parsed = JSON.parse(v);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          localStorage.setItem('pf_data', v);
+          const oldPrice = localStorage.getItem('pf_prices_v4') || localStorage.getItem('pf_prices_v2');
+          if (oldPrice) localStorage.setItem('pf_prices', oldPrice);
+          console.log('Migrated portfolio from', k);
+          break;
+        }
+      } catch(e) {}
+    }
+  }
+})();
+
+const KARAR_META = {
+  giris:     {hint:'📈 Yeni pozisyon düşünüyorsun. Varlığı, neden ilgini çektiğini ve ne kadar girmek istediğini anlat.'},
+  cikis:     {hint:'📉 Satma ya da tutma tartışmasındasın. Giriş fiyatını, şu anki durumu ve endişelerini yaz.'},
+  kriz:      {hint:'⚡ Sert düşüş yaşandı. Paniğe kapılmadan önce durumu analiz edelim.'},
+  dagilim:   {hint:'⚖️ Portföy dağılımını yeniden düzenlemek istiyorsun. Bütçeni ve hedefini paylaş.'},
+  psikoloji: {hint:'🧠 FOMO, kayıptan kaçınma, aşırı güven gibi duygusal engeller var. Durumunu anlat.'}
+};
+
+const DRIVE_RECOVERED = [
+  {id:5,sembol:'NVDA',isim:'NVIDIA Corporation',fiyat:212.49,adet:0.6873,maliyet:183.92,kat:'yabanci',para:'USD'}
+];
+
+let portfolio = JSON.parse(localStorage.getItem(LS_PF) || 'null') || DRIVE_RECOVERED;
+
+let priceCache  = JSON.parse(localStorage.getItem(LS_PRICES) || '{}');
+let usdTL       = parseFloat(localStorage.getItem(LS_USDTL) || '45.5');
+let nextId      = Math.max(...portfolio.map(h=>h.id), 0) + 1;
+let editId      = null;
+let kararTipi   = 'giris';
+let pfPieChart  = null, projChart = null, makroChart = null;
+let projDebTimer = null;
+let makroCache  = null;
+let makroFetching = false;
+let priceFetching = false;
+let islemler      = JSON.parse(localStorage.getItem(LS_ISLEMLER) || '[]');
+let nextIslemId   = islemler.length ? Math.max(...islemler.map(i=>i.id))+1 : 1;
+let reelChart     = null, hedefPieChart = null, gercekPieChart = null;
+let hedefDagilim  = JSON.parse(localStorage.getItem(LS_HEDEF) || 'null') || {
+  bist:35, bist_etf:0, yabanci:30, altin:15, altin_fon:10, nakit:10, karma_fon:0, hisse_fon:0, doviz:0, diger:0
+};
+
+const fmt   = n  => Math.round(n).toLocaleString('tr-TR');
+const fmtD  = (n,d=2) => (+n).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtP  = n  => (n>=0?'+':'')+n.toFixed(1)+'%';
+const esc   = s  => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const colorOf = h => CAT_COLORS[h.kat] || EXTRA_COLORS[h.id % EXTRA_COLORS.length];
+
+function tlDegeri(h) {
+  const f = priceCache[h.sembol]?.fiyat ?? h.fiyat ?? 0;
+  const adet = h.adet ?? 0;
+  return (h.para || 'TL') === 'USD' ? f * usdTL * adet : f * adet;
+}
+function guncelFiyat(h) {
+  return priceCache[h.sembol]?.fiyat ?? h.fiyat;
+}
+const totDegerTL  = () => portfolio.reduce((s,h) => s + tlDegeri(h), 0);
+const totMaliyet  = () => portfolio.reduce((s,h) => {
+  const m = h.para === 'USD' ? h.maliyet * usdTL : h.maliyet;
+  return s + m * h.adet;
+}, 0);
+const totUSD      = () => portfolio.filter(h=>h.para==='USD').reduce((s,h)=>s+guncelFiyat(h)*h.adet,0);
+
+function extractAllText(data) {
+  function getText(val) {
+    if (!val) return '';
+    if (typeof val === 'string') return val;
+    if (Array.isArray(val)) return val.map(getText).filter(Boolean).join('\n');
+    if (typeof val === 'object') {
+      if (val.type === 'text' && val.text) return val.text;
+      if ((val.type === 'tool_result' || val.type === 'mcp_tool_result')) {
+        return getText(val.content);
+      }
+      if (val.type === 'tool_use') return '';
+      if (val.type === 'document' && val.document) return getText(val.document);
+      if (val.content)  return getText(val.content);
+      if (val.output)   return String(val.output);
+      if (val.text)     return String(val.text);
+      if (val.result)   return String(val.result);
+    }
+    return '';
+  }
+  const result = getText(data.content || []).trim();
+  if (!result && data.content) {
+    const raw = JSON.stringify(data.content);
+    const match = raw.match(/"text"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+    if (match) return match[1].replace(/\\n/g,'\n').replace(/\\"/g,'"');
+  }
+  return result;
+}
+
+function extractFirstJSON(text) {
+  const start = text.indexOf('{');
+  if (start === -1) return null;
+  let depth = 0, inStr = false, escape = false;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (escape)          { escape = false; continue; }
+    if (ch === '\\' && inStr) { escape = true; continue; }
+    if (ch === '"')      { inStr = !inStr; continue; }
+    if (inStr)           continue;
+    if (ch === '{')      depth++;
+    else if (ch === '}') {
+      depth--;
+      if (depth === 0) {
+        try { return JSON.parse(text.slice(start, i + 1)); }
+        catch { return null; }
+      }
+    }
+  }
+  return null;
+}
+
+const DRIVE_FILENAME = 'YatirimAI_Portfolio.json';
+let driveSyncTimer   = null;
+let driveSyncing     = false;
+let driveDirty       = false;  // bekleyen değişiklik var mı
+let driveFileId      = localStorage.getItem('pf_drive_file_id') || null;
+let driveLastPush    = 0;      // son başarılı push zamanı
+const DRIVE_DEBOUNCE = 10000;  // 10 saniye — rate limit önlemi
+const DRIVE_MIN_GAP  = 30000;  // ardışık push'lar arası min 30 saniye
+
+function savePortfolio() {
+  const ts = Date.now();
+  localStorage.setItem(LS_PF, JSON.stringify(portfolio));
+  localStorage.setItem('pf_local_ts', String(ts));
+  if (IS_NETLIFY) scheduleSbPush();
+  else showSyncStatus('✓ Kaydedildi', 'ok');
+}
+
+function saveNotes() {
+  localStorage.setItem(LS_NOTES, document.getElementById('notlar').value);
+  scheduleSbPush();
+}
+
+function loadNotes() {
+  const v = localStorage.getItem(LS_NOTES);
+  if (v) document.getElementById('notlar').value = v;
+}
+
+function savePriceCache() {
+  localStorage.setItem(LS_PRICES, JSON.stringify(priceCache));
+}
+
+function showSyncStatus(msg, cls) {
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'sync-badge sync-' + cls;
+}
+
+function loadFromLocal() {
+  const saved = localStorage.getItem(LS_PF);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        portfolio = parsed.map(h => ({para:'TL', kat:'bist', ...h}));
+        nextId = Math.max(...portfolio.map(h=>h.id), 0) + 1;
+        showSyncStatus('✓ Yerel', 'ok');
+        renderPortfoy();
+        return;
+      }
+    } catch(e) {}
+  }
+  showSyncStatus('Varlık ekle', 'warn');
+  renderPortfoy();
+}
+
+const SUPABASE_URL = 'https://szjwmeascordnzscpfwh.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6andtZWFzY29yZG56c2NwZndoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0Nzc3MDgsImV4cCI6MjA5NjA1MzcwOH0.GTRcf-1_wkX99OLV8HfQO15cIjUXWdBWNIia9BK5h1U';
+const SUPABASE_ROW = 'ogulcan';
+let supabaseTimer  = null;
+
+const SB_UID=(function(){
+  let u=localStorage.getItem('pf_uid');
+  if(!u){u='u_'+crypto.randomUUID();localStorage.setItem('pf_uid',u);}
+  return u;
+})();
+const SB_URL='https://szjwmeascordnzscpfwh.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6andtZWFzY29yZG56c2NwZndoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0Nzc3MDgsImV4cCI6MjA5NjA1MzcwOH0.GTRcf-1_wkX99OLV8HfQO15cIjUXWdBWNIia9BK5h1U';
+function supabasePush(){
+  localStorage.setItem(LS_PF,JSON.stringify(portfolio));
+  localStorage.setItem('pf_local_ts',String(Date.now()));
+  const t=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  if(!IS_NETLIFY){showSyncStatus('✓ Kaydedildi '+t,'ok');return;}
+  fetch(SB_URL+'/rest/v1/portfolyo',{
+    method:'POST',
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'},
+    body:JSON.stringify({id:SB_UID,data:{portfolio:portfolio,islemler:islemler,notes:localStorage.getItem(LS_NOTES)||'',ts:Date.now()},updated_at:new Date().toISOString()})
+  })
+  .then(r=>showSyncStatus(r.ok?'✓ Bulut '+t:'⚠ yerel '+t,r.ok?'ok':'err'))
+  .catch(function(){showSyncStatus('⚠ yerel '+t,'err');});
+}
+function supabasePull(){
+  function yerel(){
+    const s=localStorage.getItem(LS_PF);
+    if(s){try{const p=JSON.parse(s);if(Array.isArray(p)&&p.length){portfolio=p.map(function(x){return Object.assign({para:'TL',kat:'bist'},x);});nextId=Math.max.apply(null,portfolio.map(function(x){return x.id;}).concat([0]))+1;}}catch(e){}}
+    showSyncStatus('✓ Yerel','ok');renderPortfoy();renderDashboard();
+  }
+  if(!IS_NETLIFY){yerel();return;}
+  showSyncStatus('Bulut...','loading');
+  fetch(SB_URL+'/rest/v1/portfolyo?id=eq.'+SB_UID+'&select=data',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}})
+  .then(function(r){return r.json();})
+  .then(function(rows){
+    const d=rows&&rows[0]&&rows[0].data;
+    if(d&&Array.isArray(d.portfolio)&&d.portfolio.length){
+      portfolio=d.portfolio.map(function(x){return Object.assign({para:'TL',kat:'bist'},x);});
+      nextId=Math.max.apply(null,portfolio.map(function(x){return x.id;}).concat([0]))+1;
+      if(Array.isArray(d.islemler)){islemler=d.islemler;localStorage.setItem(LS_ISLEMLER,JSON.stringify(islemler));}
+      if(d.notes!=null){localStorage.setItem(LS_NOTES,d.notes);loadNotes();}
+      localStorage.setItem(LS_PF,JSON.stringify(portfolio));
+      showSyncStatus('✓ Bulut','ok');renderPortfoy();renderDashboard();
+    } else yerel();
+  })
+  .catch(yerel);
+}
+function scheduleSbPush() {
+  clearTimeout(supabaseTimer);
+  supabaseTimer = setTimeout(supabasePush, 2000);
+}
+
+setInterval(()=>{ if(portfolio.length>0) supabasePush(); }, 5*60*1000);
+
+setInterval(()=>{
+  const n=new Date();
+  document.getElementById('clock').textContent=n.toLocaleDateString('tr-TR')+' '+n.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+},30000);
+(()=>{const n=new Date();document.getElementById('clock').textContent=n.toLocaleDateString('tr-TR')+' '+n.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});})();
+
+function updateUsdBadge() {
+  document.getElementById('usd-tl-badge').textContent = 'USD/TL: '+fmtD(usdTL,2);
+}
+updateUsdBadge();
+
+function showMod(id){
+  document.querySelectorAll('.mod').forEach(m=>m.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  const sec=$id(id);if(sec)sec.classList.add('active');
+  const nb=$id('nav-'+id);if(nb)nb.classList.add('active');
+  if(id==='dashboard')    renderDashboard();
+  if(id==='portfoy')      {checkAndFetchPrices();renderPortfoy();}
+  if(id==='projeksiyon')  {projGuncelle();renderSimulator();}
+  if(id==='makro')         renderMakro();
+  if(id==='gecmis')        renderGecmis();
+  if(id==='reel')          renderReel();
+  if(id==='hedef_dagilim') renderHedefDagilim();
+  closeSidebar();
+}
+
+function checkAndFetchPrices() {
+  const oldest = Object.values(priceCache).reduce((min,v)=>Math.min(min,v.ts||0),Date.now());
+  const stale  = (Date.now() - oldest) > PRICE_TTL || Object.keys(priceCache).length === 0;
+  if (stale && !priceFetching) fetchFiyatlar(false);
+  else renderPortfoy();
+}
+
+function fetchFiyatlar(forced){
+  if(priceFetching) return;
+  const now=Date.now();
+  if(!forced && Object.keys(priceCache).length>0){
+    const oldest=Math.min(...Object.values(priceCache).map(v=>v.ts||0));
+    if(now-oldest<PRICE_TTL){renderPortfoy();return;}
+  }
+  if(!portfolio.length){renderPortfoy();return;}
+  priceFetching=true;
+  setDisabled('pf-refresh-btn',true);setDisabled('pf-refresh-btn2',true);
+  setHtml('last-refresh','<span class="spinner" style="display:inline-block;width:11px;height:11px"></span> güncelleniyor...');
+
+  // Yahoo Finance sembol dönüşümü
+  function toYahoo(h){
+    const s=h.sembol, k=h.kat||'';
+    if(h.para==='USD') return s;                              // ABD hissesi
+    if(k==='altin') return 'GC=F';                           // Gram altın → XAU futures
+    if(k==='doviz') return s.includes('USD')?'USDTRY=X':s;   // Döviz
+    if(['altin_fon','nakit','karma_fon','hisse_fon'].includes(k)) return null; // TEFAS — Yahoo'da yok
+    return s+'.IS';                                           // BIST
+  }
+
+  // USD/TL + her varlık
+  const symbols=['USDTRY=X'];
+  const symMap={}; // yahoo sembol → portföy sembol
+  portfolio.forEach(p=>{
+    const y=toYahoo(p);
+    if(y&&!symMap[y]){symMap[y]=p.sembol;symbols.push(y);}
+  });
+
+  // Yahoo Finance v8 API — CORS yok, ücretsiz
+  const yurl='https://query1.finance.yahoo.com/v8/finance/spark?symbols='+encodeURIComponent(symbols.join(','))+'&range=1d&interval=1d';
+  const proxies=[
+    u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
+    u=>'https://corsproxy.io/?url='+encodeURIComponent(u)
+  ];
+  function tryFetch(i){
+    if(i>=proxies.length)return Promise.reject(new Error('proxy yok'));
+    return fetch(proxies[i](yurl)).then(r=>{if(!r.ok)throw 0;return r.json();}).catch(()=>tryFetch(i+1));
+  }
+
+  tryFetch(0)
+  .then(data=>{
+    const results=data?.spark?.result||[];
+    results.forEach(item=>{
+      const sym=item.symbol;
+      const meta=item.response?.[0]?.meta;
+      if(!meta) return;
+      const fiyat=meta.regularMarketPrice;
+      const prev=meta.chartPreviousClose||fiyat;
+      const degisim=prev?((fiyat-prev)/prev*100):0;
+      if(sym==='USDTRY=X'){
+        usdTL=+fiyat.toFixed(4);
+        localStorage.setItem(LS_USDTL,usdTL);
+        updateUsdBadge();
+      } else {
+        const portfoyS=symMap[sym]||sym.replace('.IS','');
+        priceCache[portfoyS]={fiyat:+fiyat.toFixed(4),degisim:+degisim.toFixed(2),para:sym.endsWith('.IS')?'TL':'USD',ts:Date.now()};
+      }
+    });
+    savePriceCache();
+    const t=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+    setHtml('last-refresh','✓ '+t+' (Yahoo)');
+    renderPortfoy();renderDashboard();
+    kaydetTarihce();
+    // TEFAS fonları Yahoo'da yok — Claude ile tamamla
+    const eksik=portfolio.filter(p=>['altin_fon','nakit','karma_fon','hisse_fon'].includes(p.kat||'')).map(p=>p.sembol);
+    if(eksik.length) _fetchTefasClaude(eksik);
+  })
+  .catch(e=>{
+    // Yahoo başarısız → Claude fallback
+    console.warn('Yahoo hata, Claude fallback:',e.message);
+    setHtml('last-refresh','Web araması...');
+    _fetchFiyatlarClaude();
+  })
+  .finally(()=>{
+    priceFetching=false;
+    setDisabled('pf-refresh-btn',false);setDisabled('pf-refresh-btn2',false);
+  });
+}
+
+
+function _fetchTefasClaude(semboller){
+  const today=new Date().toLocaleDateString('tr-TR');
+  const prompt='Bugün '+today+'. TEFAS fonları '+semboller.join(',')+' güncel birim pay fiyatını web araması ile tefas.gov.tr üzerinden bul. Sadece JSON: {"fiyatlar":{"KOD":{"fiyat":0,"degisim":0}}}';
+  askClaude(prompt,300,true)
+  .then(text=>{
+    const d=extractFirstJSON(text);
+    if(!d||!d.fiyatlar)return;
+    Object.entries(d.fiyatlar).forEach(([s,v])=>{
+      const f=parseFloat(v.fiyat);
+      if(!isNaN(f)&&f>0)priceCache[s]={fiyat:f,degisim:parseFloat(v.degisim)||0,para:'TL',ts:Date.now()};
+    });
+    savePriceCache();renderPortfoy();renderDashboard();
+  })
+  .catch(e=>console.warn('TEFAS:',e.message));
+}
+
+// ── PORTFÖY TARİHÇESİ ──
+const LS_TARIHCE='pf_tarihce_v1';
+function kaydetTarihce(){
+  const td=totDegerTL();
+  if(!td)return;
+  let t=[];
+  try{t=JSON.parse(localStorage.getItem(LS_TARIHCE)||'[]');}catch(e){}
+  const bugun=new Date().toISOString().slice(0,10);
+  const son=t[t.length-1];
+  if(son&&son.t===bugun){son.v=+td.toFixed(0);son.m=+totMaliyet().toFixed(0);}
+  else t.push({t:bugun,v:+td.toFixed(0),m:+totMaliyet().toFixed(0)});
+  if(t.length>365)t=t.slice(-365);
+  localStorage.setItem(LS_TARIHCE,JSON.stringify(t));
+  renderTarihceChart();
+}
+let tarihceChart=null;
+function renderTarihceChart(){
+  if(typeof Chart==='undefined')return;
+  const el=$id('tarihce-chart');if(!el)return;
+  let t=[];
+  try{t=JSON.parse(localStorage.getItem(LS_TARIHCE)||'[]');}catch(e){}
+  const kart=$id('tarihce-kart');
+  if(t.length<2){if(kart)kart.style.display='none';return;}
+  if(kart)kart.style.display='block';
+  try{if(tarihceChart)tarihceChart.destroy();}catch(e){}
+  try{
+    tarihceChart=new Chart(el,{type:'line',data:{labels:t.map(x=>x.t.slice(5)),datasets:[
+      {label:'Değer',data:t.map(x=>x.v),borderColor:'#22d67a',backgroundColor:'rgba(34,214,122,.08)',fill:true,tension:.3,pointRadius:0,borderWidth:2},
+      {label:'Maliyet',data:t.map(x=>x.m),borderColor:'#5a6a82',borderDash:[4,4],fill:false,tension:.3,pointRadius:0,borderWidth:1}
+    ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#5a6a82',maxTicksLimit:8},grid:{display:false}},y:{ticks:{color:'#5a6a82',callback:v=>fmt(v)},grid:{color:'rgba(255,255,255,.04)'}}}}});
+  }catch(e){console.warn('tarihce:',e.message);}
+}
+
+function _fetchFiyatlarClaude(){
+  const semboller=[...new Set(portfolio.map(h=>h.sembol))];
+  const today=new Date().toLocaleDateString('tr-TR');
+  const prompt='Bugün '+today+'. Web araması ile şu varlıkların GÜNCEL fiyatını ve USD/TL kurunu bul: '+semboller.join(', ')+'. BIST için mynet/bigpara, TEFAS fonları için tefas.gov.tr. Sadece JSON: {"usdtl":0,"fiyatlar":{"SYM":{"fiyat":0,"degisim":0,"para":"TL"}}}';
+  askClaude(prompt,512,true)
+  .then(text=>{
+    const d=extractFirstJSON(text);
+    if(!d)return;
+    if(d.usdtl&&!isNaN(d.usdtl)){usdTL=+d.usdtl;localStorage.setItem(LS_USDTL,usdTL);updateUsdBadge();}
+    if(d.fiyatlar)Object.entries(d.fiyatlar).forEach(([s,v])=>{
+      const f=parseFloat(v.fiyat);
+      if(!isNaN(f))priceCache[s]={fiyat:f,degisim:parseFloat(v.degisim)||0,para:v.para||'TL',ts:Date.now()};
+    });
+    savePriceCache();
+    const t=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+    setHtml('last-refresh','✓ '+t+' (Claude)');
+    renderPortfoy();renderDashboard();
+  })
+  .catch(e=>setHtml('last-refresh','⚠ '+e.message.slice(0,40)));
+}
+
+
+function renderPortfoy() {
+  const td = totDegerTL();
+  const tm = totMaliyet();
+  const kar = td - tm;
+  const karP = tm > 0 ? kar/tm*100 : 0;
+  const usdTot = totUSD();
+  const hasUSD = portfolio.some(h=>h.para==='USD');
+
+  document.getElementById('pf-metrikler').innerHTML = [
+    {l:'Toplam (TL)',   v:fmt(td)+' TL',         s:'Anlık kur dahil',   cls:''},
+    ...(hasUSD ? [{l:'USD Değer', v:'$'+fmtD(usdTot), s:fmt(usdTot*usdTL)+' TL', cls:'blue'}] : []),
+    {l:'Yatırılan',     v:fmt(tm)+' TL',          s:'Maliyet (TL)',      cls:''},
+    {l:'Kâr / Zarar',   v:fmt(kar)+' TL',         s:fmtP(karP),          cls:kar>=0?'green':'red'},
+    {l:'Getiri',        v:fmtP(karP),             s:'Toplam',            cls:kar>=0?'green':'red'},
+  ].map(({l,v,s,cls})=>`<div class="met ${cls}"><div class="met-lbl">${l}</div><div class="met-val"${cls?' style="color:var(--'+cls+')"':''}>${v}</div><div class="met-sub">${s}</div></div>`).join('');
+
+  const pct = Math.min(td/HEDEF_TL*100,100);
+  document.getElementById('hedef-row').innerHTML =
+    `<div style="display:flex;justify-content:space-between;margin-bottom:6px">
+      <span style="font-size:13px;color:var(--text2)">Mevcut: <span style="font-family:var(--font-mono);color:var(--text)">${fmt(td)} TL</span></span>
+      <span style="font-size:13px;color:var(--text2)">Hedef: <span style="font-family:var(--font-mono);color:var(--green)">3.000.000 TL</span></span>
+    </div>
+    <div class="progress-bar" style="height:10px">
+      <div class="progress-fill" style="width:${pct.toFixed(2)}%;background:var(--green)"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px">
+      <span class="small">%${pct.toFixed(2)} tamamlandı</span>
+      <span class="small">Kalan: ${fmt(Math.max(0,HEDEF_TL-td))} TL</span>
+    </div>`;
+
+  const empty = portfolio.length === 0;
+  document.getElementById('pf-empty').style.display  = empty ? 'block':'none';
+  ($id('pf-tbody')?.closest('table')||{style:{}}).style.display  = empty ? 'none':'table';
+
+  document.getElementById('pf-tbody').innerHTML = portfolio.map(h => {
+    const pc     = priceCache[h.sembol];
+    const _rawFiyat = pc?.fiyat ?? h.fiyat;
+    const fiyat  = (isNaN(_rawFiyat) || _rawFiyat == null) ? h.fiyat : _rawFiyat;
+    const degisim= pc?.degisim ?? null;
+    const isUSD  = h.para === 'USD';
+    const degerTL= isUSD ? fiyat * usdTL * h.adet : fiyat * h.adet;
+    const degerUSD= isUSD ? fiyat * h.adet : null;
+    const maliyetTL = isUSD ? h.maliyet * usdTL * h.adet : h.maliyet * h.adet;
+    const kar    = degerTL - maliyetTL;
+    const karP   = maliyetTL > 0 ? kar/maliyetTL*100 : 0;
+    const agirl  = td > 0 ? degerTL/td*100 : 0;
+    const c      = colorOf(h);
+
+    let priceHtml;
+    if (pc) {
+      const dTag = degisim != null
+        ? `<span class="price-tag ${degisim>=0?'price-tag-up':'price-tag-dn'}">${degisim>=0?'+':''}${degisim.toFixed(2)}%</span>`
+        : '';
+      priceHtml = isUSD
+        ? `<div class="dual-price"><div class="dual-main price-${degisim>=0?'up':'dn'}">$${fmtD(fiyat)}${dTag}</div><div class="dual-sub">${fmt(fiyat*usdTL)} TL</div></div>`
+        : `<div>${fmtD(fiyat)}<span class="cur-badge cur-tl">TL</span>${dTag}</div>`;
+    } else {
+      priceHtml = `<div class="price-live"><span class="price-spin"></span><span style="color:var(--text3);font-size:10px">bekleniyor</span></div>`;
+    }
+
+    return `<tr data-id="${h.id}">
+      <td>
+        <div class="tbl-name" style="color:${c}">${esc(h.sembol)} <span class="cur-badge ${isUSD?'cur-usd':'cur-tl'}">${h.para}</span></div>
+        <div class="tbl-sub">${esc(h.isim)}</div>
+      </td>
+      <td class="r" data-price="${esc(h.sembol)}">${priceHtml}</td>
+      <td class="r">${fmtD(h.adet,4)}</td>
+      <td class="r">${fmt(degerTL)} TL</td>
+      <td class="r">${isUSD ? '<span style="color:var(--blue)">$'+fmtD(degerUSD,2)+'</span>' : '<span style="color:var(--text3)">—</span>'}</td>
+      <td class="r">${fmt(maliyetTL)} TL</td>
+      <td class="r" style="color:${kar>=0?'var(--green)':'var(--red)'}">${fmt(kar)} TL<br><span style="font-size:10px">${fmtP(karP)}</span></td>
+      <td class="r">
+        <div style="display:flex;align-items:center;gap:5px;justify-content:flex-end">
+          <div style="width:36px;background:var(--bg4);border-radius:100px;height:4px;overflow:hidden">
+            <div style="width:${agirl}%;background:${c};height:100%"></div>
+          </div>
+          <span>${agirl.toFixed(1)}%</span>
+        </div>
+      </td>
+      <td class="r">
+        <div class="gap8" style="justify-content:flex-end">
+          <button class="btn btn-sm" onclick="openEdit(${h.id})" aria-label="Düzenle">✏️</button>
+          <button class="btn btn-sm btn-danger" onclick="silVarlik(${h.id})" aria-label="Sil">✕</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  const katDeger = k => portfolio.filter(h=>h.kat===k).reduce((s,h)=>s+tlDegeri(h),0);
+  const bistPct  = td>0?katDeger('bist')/td*100:0;
+  const dovizPct = td>0?katDeger('yabanci')/td*100:0;
+  const altinPct = td>0?katDeger('altin')/td*100:0;
+  const nakitPct = td>0?katDeger('nakit')/td*100:0;
+  const maxKons  = (td>0 && portfolio.length>0) ? Math.max(...portfolio.map(h=>tlDegeri(h)/td))*100 : 0;
+  const riskSkor = Math.min(100,maxKons*0.4+bistPct*0.3+Math.max(0,5-nakitPct)*2);
+  const riskLbl  = riskSkor<30?'Düşük':riskSkor<60?'Orta':'Yüksek';
+  const riskClr  = riskSkor<30?'var(--green)':riskSkor<60?'var(--amber)':'var(--red)';
+
+  document.getElementById('risk-score').innerHTML =
+    `<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div style="font-family:var(--font-mono);font-size:32px;font-weight:600;color:${riskClr}">${Math.round(riskSkor)}</div>
+      <div><div style="font-size:13px;font-weight:600;color:${riskClr}">${riskLbl} Risk</div><div class="small">100 üzerinden</div></div>
+    </div>` +
+    [{l:'Max konsantrasyon',v:maxKons,c:maxKons>40?'var(--red)':'var(--green)'},
+     {l:'BIST ağırlığı',    v:bistPct, c:'var(--green)'},
+     {l:'Döviz koruması',   v:dovizPct,c:'var(--blue)'},
+     {l:'Altın tamponu',    v:altinPct,c:'var(--amber)'},
+     {l:'Nakit / fon',      v:nakitPct,c:'var(--text3)'}
+    ].map(({l,v,c})=>`<div class="progress-row">
+      <div class="progress-lbl">${l}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${v.toFixed(0)}%;background:${c}"></div></div>
+      <div class="progress-val">${v.toFixed(0)}%</div>
+    </div>`).join('');
+
+  try { if (pfPieChart) pfPieChart.destroy(); } catch(e) {}
+  try {
+  pfPieChart = new Chart(document.getElementById('pf-pie'),{
+    type:'doughnut',
+    data:{
+      labels:portfolio.map(h=>h.sembol),
+      datasets:[{data:portfolio.map(h=>Math.round(tlDegeri(h))),backgroundColor:portfolio.map(h=>colorOf(h)),borderWidth:2,borderColor:'#161b22',hoverOffset:4}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+      plugins:{legend:{display:true,position:'right',labels:{font:{size:11},color:'#8b949e',boxWidth:10,padding:8}},
+        tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${fmt(ctx.parsed)} TL`}}}}
+  });
+  } catch(e) { console.warn("Chart init failed:", e.message); }
+}
+
+function silVarlik(id) {
+  const row = document.querySelector(`tr[data-id="${id}"]`);
+  if (!row) return;
+  if (row.dataset.confirming === '1') {
+    const toDelete = portfolio.find(p=>p.id===id);
+    if (toDelete) delete priceCache[toDelete.sembol];
+    portfolio = portfolio.filter(p=>p.id!==id);
+    savePortfolio(); savePriceCache(); renderPortfoy(); return;
+  }
+  row.dataset.confirming = '1';
+  const lastCell = row.querySelector('td:last-child');
+  lastCell.innerHTML = `<div class="gap8" style="justify-content:flex-end">
+    <span style="font-size:11px;color:var(--red)">Emin misin?</span>
+    <button class="btn btn-sm btn-danger" onclick="silVarlik(${id})">Sil</button>
+    <button class="btn btn-sm" onclick="iptalSil(${id})">İptal</button>
+  </div>`;
+  setTimeout(()=>iptalSil(id), 4000);
+}
+function iptalSil(id) {
+  const row = document.querySelector(`tr[data-id="${id}"]`);
+  if (row) delete row.dataset.confirming;
+  renderPortfoy();
+}
+
+function toggleFiyatPanel() {
+  const panel = document.getElementById('fiyat-panel');
+  const open  = panel.style.display === 'none' || panel.style.display === '';
+  panel.style.display = open ? 'block' : 'none';
+  document.getElementById('fiyat-panel-btn').style.borderColor = open ? 'var(--amber)' : '';
+  document.getElementById('fiyat-panel-btn').style.color       = open ? 'var(--amber)' : '';
+  if (open) renderManuelFiyatlar();
+}
+
+function renderManuelFiyatlar() {
+  const container = document.getElementById('manuel-fiyat-satirlari');
+  container.innerHTML = portfolio.map(h => {
+    const pc = priceCache[h.sembol];
+    const mevcutFiyat = pc?.fiyat ?? h.fiyat;
+    const degisim = pc?.degisim;
+    const isUSD = (h.para || 'TL') === 'USD';
+    const dTag = degisim != null
+      ? `<span style="font-size:10px;color:${degisim>=0?'var(--green)':'var(--red)'};margin-left:4px">${degisim>=0?'+':''}${(+degisim).toFixed(2)}%</span>`
+      : '';
+    return `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--border)">
+      <div style="width:100px;flex-shrink:0">
+        <div style="font-weight:500;font-size:13px;color:${colorOf(h)}">${esc(h.sembol)}</div>
+        <div style="font-size:10px;color:var(--text3)">${esc(h.isim)}</div>
+      </div>
+      <div style="flex:1">
+        <input type="number" 
+          id="mp-${esc(h.sembol)}" 
+          value="${mevcutFiyat}" 
+          step="0.0001"
+          style="font-family:var(--font-mono);font-size:13px;text-align:right;padding:6px 10px"
+          placeholder="${mevcutFiyat}"
+          oninput="onManuelFiyatInput('${esc(h.sembol)}', this.value)"
+        />
+      </div>
+      <div style="width:50px;text-align:right;font-size:11px;color:var(--text3);flex-shrink:0">${isUSD?'USD':'TL'}${dTag}</div>
+      <div id="mp-status-${esc(h.sembol)}" style="width:20px;flex-shrink:0"></div>
+      <button class="btn btn-sm" onclick="tekFiyatSorgula('${esc(h.sembol)}')" 
+        id="mp-btn-${esc(h.sembol)}" title="Otomatik güncelle"
+        style="flex-shrink:0;padding:4px 8px">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
+    </div>`;
+  }).join('');
+}
+
+function onManuelFiyatInput(sembol, val) {
+  const statusEl = document.getElementById(`mp-status-${sembol}`);
+  if (statusEl) statusEl.textContent = '●';
+  if (statusEl) statusEl.style.color = 'var(--amber)';
+}
+
+function kaydetManuelFiyatlar() {
+  let degisti = false;
+  portfolio.forEach(h => {
+    const inp = document.getElementById(`mp-${h.sembol}`);
+    if (!inp) return;
+    const yeniFiyat = parseNum(inp.value);
+    if (!isNaN(yeniFiyat) && yeniFiyat > 0 && yeniFiyat !== h.fiyat) {
+      h.fiyat = yeniFiyat;
+      priceCache[h.sembol] = {
+        ...(priceCache[h.sembol] || {}),
+        fiyat: yeniFiyat,
+        ts: Date.now()
+      };
+      const statusEl = document.getElementById(`mp-status-${h.sembol}`);
+      if (statusEl) { statusEl.textContent = '✓'; statusEl.style.color = 'var(--green)'; }
+      degisti = true;
+    }
+  });
+  if (degisti) {
+    savePortfolio();
+    savePriceCache();
+    renderPortfoy();
+    document.getElementById('last-refresh').textContent =
+      'Manuel: ' + new Date().toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
+  }
+}
+
+function tekFiyatSorgula(sembol){
+  const hisse=portfolio.find(p=>p.sembol===sembol);
+  if(!hisse) return;
+  const btn=$id('mp-btn-'+sembol),st=$id('mp-status-'+sembol);
+  if(btn){btn.disabled=true;btn.innerHTML='<span class="spinner"></span>';}
+  if(st) st.textContent='…';
+  const isUSD=(hisse.para||'TL')==='USD';
+  const kat=hisse.kat||'';
+  let yahoo=isUSD?sembol:(['altin_fon','nakit','karma_fon','hisse_fon'].includes(kat)?null:kat==='altin'?'GC=F':sembol+'.IS');
+  const _y=yahoo?'https://query1.finance.yahoo.com/v8/finance/spark?symbols='+encodeURIComponent('USDTRY=X'+(yahoo!=='USDTRY=X'?','+yahoo:''))+'&range=1d&interval=1d':null;
+  const url=_y?'https://api.allorigins.win/raw?url='+encodeURIComponent(_y):null;
+  const done=(f,d)=>{
+    const inp=$id('mp-'+sembol);if(inp)inp.value=f;
+    if(st){st.textContent='✓';st.style.color='var(--green)';}
+    if(btn){btn.disabled=false;btn.innerHTML='↻';}
+  };
+  const fail=()=>{
+    if(st){st.textContent='⚠';st.style.color='var(--red)';}
+    if(btn){btn.disabled=false;btn.innerHTML='↻';}
+  };
+  if(!url){fail();return;}
+  fetch(url)
+  .then(r=>r.json())
+  .then(data=>{
+    const res=data?.spark?.result||[];
+    let f=null,d=0;
+    res.forEach(item=>{
+      const meta=item.response?.[0]?.meta;
+      if(!meta)return;
+      if(item.symbol==='USDTRY=X'){usdTL=+meta.regularMarketPrice.toFixed(4);localStorage.setItem(LS_USDTL,usdTL);updateUsdBadge();}
+      else{f=meta.regularMarketPrice;const p=meta.chartPreviousClose||f;d=p?((f-p)/p*100):0;}
+    });
+    if(f!==null)done(+f.toFixed(4),+d.toFixed(2));
+    else fail();
+  })
+  .catch(fail);
+}
+
+function ovHesapla() {
+  const fiyat   = parseNum(document.getElementById('ov-fiyat').value)   || 0;
+  const adet    = parseNum(document.getElementById('ov-adet').value)    || 0;
+  const maliyet = parseNum(document.getElementById('ov-maliyet').value) || 0;
+  const para    = document.getElementById('ov-para').value;
+
+  if (document.getElementById('ov-guncel-fiyat').checked && fiyat > 0) {
+    document.getElementById('ov-maliyet').value = fiyat;
+  }
+
+  if (fiyat > 0 && adet > 0 && !document.activeElement?.id?.includes('toplam')) {
+    document.getElementById('ov-toplam').value = (fiyat * adet).toFixed(2);
+  }
+
+  const mal = parseNum(document.getElementById('ov-maliyet').value) || 0;
+  if (fiyat > 0 && adet > 0) {
+    const deger  = fiyat * adet;
+    const mTop   = mal * adet;
+    const karTL  = (fiyat - mal) * adet;
+    const karP   = mal > 0 ? (fiyat - mal) / mal * 100 : 0;
+    const ozet   = document.getElementById('ov-ozet');
+    ozet.style.display = 'block';
+    const sym    = para === 'USD' ? '$' : '₺';
+    ozet.innerHTML =
+      `<span style="color:var(--text3)">Değer:</span> ${sym}${(deger).toFixed(2)} &nbsp;|&nbsp; ` +
+      `<span style="color:var(--text3)">Maliyet:</span> ${sym}${mTop.toFixed(2)} &nbsp;|&nbsp; ` +
+      `<span style="color:${karTL >= 0 ? 'var(--green)' : 'var(--red)'}">K/Z: ${karTL >= 0 ? '+' : ''}${sym}${karTL.toFixed(2)} (${karP >= 0 ? '+' : ''}${karP.toFixed(1)}%)</span>`;
+  } else {
+    document.getElementById('ov-ozet').style.display = 'none';
+  }
+}
+
+function ovToplamHesapla() {
+  const toplam = parseNum(document.getElementById('ov-toplam').value) || 0;
+  const fiyat  = parseNum(document.getElementById('ov-fiyat').value)  || 0;
+  if (toplam > 0 && fiyat > 0) {
+    const adet = toplam / fiyat;
+    document.getElementById('ov-adet').value = adet.toFixed(4);
+    ovHesapla();
+  }
+}
+
+function ovGuncelFiyat() {
+  const checked = document.getElementById('ov-guncel-fiyat').checked;
+  const fiyat   = parseNum(document.getElementById('ov-fiyat').value) || 0;
+  const malInput = document.getElementById('ov-maliyet');
+  if (checked && fiyat > 0) {
+    malInput.value    = fiyat;
+    malInput.disabled = true;
+    malInput.style.opacity = '0.5';
+  } else {
+    malInput.disabled = false;
+    malInput.style.opacity = '1';
+  }
+  ovHesapla();
+}
+
+function onParaDegis() {
+  const para = document.getElementById('ov-para').value;
+  document.getElementById('ov-fiyat-lbl').textContent = `Güncel fiyat (${para})`;
+  document.getElementById('ov-mal-lbl').textContent   = `Alış maliyeti (${para}/adet)`;
+  document.getElementById('ov-usd-info').style.display = para==='USD'?'block':'none';
+  if (para==='USD') document.getElementById('ov-kat').value='yabanci';
+}
+
+function fiyatSorgula(){
+  const sembol=($id('ov-sembol').value||'').trim().toUpperCase();
+  if(!sembol)return;
+  const btn=$id('ov-lookup-btn'), res=$id('ov-lookup-result');
+  if(btn._q)return; btn._q=true; btn.disabled=true; btn.textContent='…';
+  res.style.display='flex'; res.innerHTML='<span class="spinner"></span>&nbsp;Sorgulanıyor...';
+  const reset=()=>{btn._q=false;btn.disabled=false;btn.textContent='Sorgula';};
+  const today=new Date().toLocaleDateString('tr-TR');
+  const prompt='Bugün '+today+'. "'+sembol+'" finansal varlığının GÜNCEL fiyatını web araması ile bul. SADECE JSON: {"isim":"tam ad","fiyat":123.45,"degisim":1.23,"para":"TL","usdtl":45.5,"kat":"bist"}. para: BIST/altın/fon TL, ABD USD. kat: bist/bist_etf/yabanci/altin/altin_fon/nakit/hisse_fon/karma_fon/doviz. Başka metin yok.';
+  askClaude(prompt,400,true)
+    .then(text=>{
+      const d=extractFirstJSON(text);
+      if(!d||!d.fiyat)throw new Error('Fiyat bulunamadı');
+      if(d.isim)$id('ov-isim').value=d.isim;
+      if(d.para)$id('ov-para').value=d.para;
+      onParaDegis();
+      if(d.kat)$id('ov-kat').value=d.kat;
+      $id('ov-fiyat').value=d.fiyat;
+      if(d.usdtl&&!isNaN(d.usdtl)){usdTL=+d.usdtl;localStorage.setItem(LS_USDTL,usdTL);updateUsdBadge();}
+      ovHesapla();
+      res.style.borderColor='var(--accent)';
+      res.innerHTML='✓ '+esc(d.isim||sembol)+' — '+(d.para==='USD'?'$':'')+fmtD(d.fiyat,2)+' '+(d.para||'TL');
+    })
+    .catch(e=>{res.style.borderColor='var(--red)';res.style.color='var(--red)';res.textContent='⚠ '+(e.message||'Hata');})
+    .finally(reset);
+}
+
+function openEkle() {
+  editId = null;
+  document.getElementById('ov-title').textContent = 'Varlık Ekle';
+  ['sembol','isim','fiyat','adet','maliyet','toplam'].forEach(f => {
+    const el = document.getElementById('ov-'+f);
+    if (el) el.value = '';
+  });
+  document.getElementById('ov-maliyet').disabled = false;
+  document.getElementById('ov-maliyet').style.opacity = '1';
+  document.getElementById('ov-guncel-fiyat').checked = false;
+  document.getElementById('ov-para').value = 'TL';
+  document.getElementById('ov-kat').value  = 'bist';
+  document.getElementById('ov-usd-info').style.display    = 'none';
+  document.getElementById('ov-lookup-result').style.display = 'none';
+  document.getElementById('ov-ozet').style.display         = 'none';
+  document.getElementById('ov-fiyat-lbl').textContent = 'Güncel fiyat (TL)';
+  document.getElementById('ov-mal-lbl').textContent   = 'Alış maliyeti (birim fiyat)';
+  document.getElementById('ov-ozet').style.display    = 'none';
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('ov-sembol').focus();
+}
+
+function openEdit(id) {
+  const h = portfolio.find(p=>p.id===id); if(!h) return;
+  editId = id;
+  document.getElementById('ov-title').textContent = 'Düzenle: '+h.sembol;
+  document.getElementById('ov-sembol').value  = h.sembol;
+  document.getElementById('ov-isim').value    = h.isim;
+  document.getElementById('ov-fiyat').value   = h.fiyat;
+  document.getElementById('ov-adet').value    = h.adet;
+  document.getElementById('ov-maliyet').value = h.maliyet;
+  document.getElementById('ov-toplam').value  = (h.fiyat * h.adet).toFixed(2);
+  document.getElementById('ov-para').value    = h.para||'TL';
+  document.getElementById('ov-kat').value     = h.kat;
+  document.getElementById('ov-guncel-fiyat').checked   = false;
+  document.getElementById('ov-maliyet').disabled        = false;
+  document.getElementById('ov-maliyet').style.opacity   = '1';
+  document.getElementById('ov-usd-info').style.display  = h.para==='USD'?'block':'none';
+  document.getElementById('ov-lookup-result').style.display = 'none';
+  document.getElementById('ov-fiyat-lbl').textContent   = `Güncel fiyat (${h.para||'TL'})`;
+  document.getElementById('ov-mal-lbl').textContent     = 'Alış maliyeti (birim fiyat)';
+  document.getElementById('overlay').classList.add('open');
+  ovHesapla();
+}
+
+function closeOverlay() { document.getElementById('overlay').classList.remove('open'); }
+
+function kaydetVarlik() {
+  const sembol  = document.getElementById('ov-sembol').value.trim().toUpperCase();
+  const isim    = document.getElementById('ov-isim').value.trim() || sembol;
+  const fiyat   = parseNum(document.getElementById('ov-fiyat').value)   || 0;
+  const adet    = parseNum(document.getElementById('ov-adet').value)    || 0;
+  const maliyet = parseNum(document.getElementById('ov-maliyet').value) || fiyat;
+  const para    = document.getElementById('ov-para').value;
+  const kat     = document.getElementById('ov-kat').value;
+  if (!sembol || fiyat<=0 || adet<=0) { document.getElementById('ov-sembol').focus(); return; }
+  if (editId !== null) {
+    const idx = portfolio.findIndex(p=>p.id===editId);
+    if (idx>=0) portfolio[idx] = {...portfolio[idx], sembol, isim, fiyat, adet, maliyet, para, kat};
+  } else {
+    portfolio.push({id:nextId++, sembol, isim, fiyat, adet, maliyet, para, kat});
+  }
+  savePortfolio(); closeOverlay();
+  renderPortfoy();
+  fetchFiyatlar(true);
+}
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeOverlay(); });
+document.getElementById('overlay').addEventListener('click', e=>{
+  if(e.target===document.getElementById('overlay')) closeOverlay();
+});
+
+function kararTab(tip, el) {
+  kararTipi = tip;
+  document.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('k-aciklama').textContent = KARAR_META[tip].hint;
+}
+document.getElementById('k-aciklama').textContent = KARAR_META.giris.hint;
+
+function calcFV(aylik,zamPct,getiriPct,yil){
+  let t=0,ay=aylik; const mg=Math.pow(1+getiriPct/100,1/12)-1;
+  for(let y=0;y<yil;y++){for(let m=0;m<12;m++) t=t*(1+mg)+ay; ay*=(1+zamPct/100);}
+  return t;
+}
+function totalYat(aylik,zam,yil){let ay=aylik,t=0;for(let y=0;y<yil;y++){t+=ay*12;ay*=(1+zam/100);}return t;}
+
+function projGuncelle(){
+  const ay=+document.getElementById('p-aylik').value||5000;
+  const zam=+document.getElementById('p-zam').value||20;
+  const yil=Math.min(+document.getElementById('p-yil').value||10,40);
+  const g1=+document.getElementById('p-g1').value||5;
+  const g2=+document.getElementById('p-g2').value||15;
+  const g3=+document.getElementById('p-g3').value||25;
+  const fv1=calcFV(ay,zam,g1,yil),fv2=calcFV(ay,zam,g2,yil),fv3=calcFV(ay,zam,g3,yil),yat=totalYat(ay,zam,yil);
+
+  document.getElementById('p-metrikler').innerHTML=[
+    {l:'Yatırılan',v:fmt(yat)+' TL',cls:''},
+    {l:`Kötümser %${g1}`,v:fmt(fv1)+' TL',cls:'red'},
+    {l:`Gerçekçi %${g2}`,v:fmt(fv2)+' TL',cls:'green'},
+    {l:`İyimser %${g3}`,v:fmt(fv3)+' TL',cls:'blue'},
+    {l:'Çarpan (gerçekçi)',v:yat>0?(fv2/yat).toFixed(1)+'x':'—',cls:'green'},
+    {l:'3M TL hedef',v:fv2>=HEDEF_TL?'✓ Ulaşılır':'✗ Yetersiz',cls:fv2>=HEDEF_TL?'green':'red'},
+  ].map(({l,v,cls})=>`<div class="met ${cls}"><div class="met-lbl">${l}</div><div class="met-val"${cls?' style="color:var(--'+cls+')"':''}>${v}</div></div>`).join('');
+
+  const labels=[],d1=[],d2=[],d3=[],dy=[];
+  for(let y=1;y<=yil;y++){labels.push(`Yıl ${y}`);d1.push(Math.round(calcFV(ay,zam,g1,y)));d2.push(Math.round(calcFV(ay,zam,g2,y)));d3.push(Math.round(calcFV(ay,zam,g3,y)));dy.push(Math.round(totalYat(ay,zam,y)));}
+
+  if(projChart) projChart.destroy();
+  projChart=new Chart(document.getElementById('p-chart'),{type:'line',data:{labels,datasets:[
+    {label:`Kötümser %${g1}`,data:d1,borderColor:'#f85149',backgroundColor:'rgba(248,81,73,.06)',fill:true,tension:.35,pointRadius:2,borderWidth:1.5},
+    {label:`Gerçekçi %${g2}`,data:d2,borderColor:'#3fb950',backgroundColor:'rgba(63,185,80,.06)',fill:true,tension:.35,pointRadius:2,borderWidth:2},
+    {label:`İyimser %${g3}`,data:d3,borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,.06)',fill:true,tension:.35,pointRadius:2,borderWidth:1.5},
+    {label:'Yatırılan',data:dy,borderColor:'#484f58',borderDash:[4,4],tension:.35,pointRadius:0,borderWidth:1.5},
+  ]},options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{labels:{font:{size:11},color:'#8b949e',boxWidth:10}},tooltip:{callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmt(ctx.parsed.y)} TL`}}},
+    scales:{x:{ticks:{font:{size:10},color:'#6e7681'},grid:{color:'rgba(48,54,61,.8)'}},
+      y:{ticks:{font:{size:10},color:'#6e7681',callback:v=>v>=1e6?(v/1e6).toFixed(1)+'M':(v/1000).toFixed(0)+'K'},grid:{color:'rgba(48,54,61,.8)'}}}}});
+
+  document.getElementById('p-tbody').innerHTML=Array.from({length:yil},(_,i)=>i+1).map(y=>
+    `<tr><td>${y}. yıl</td><td class="r">${fmt(dy[y-1])} TL</td><td class="r" style="color:var(--red)">${fmt(d1[y-1])} TL</td><td class="r" style="color:var(--green)">${fmt(d2[y-1])} TL</td><td class="r" style="color:var(--blue)">${fmt(d3[y-1])} TL</td></tr>`).join('');
+}
+function debouncedProj(){clearTimeout(projDebTimer);projDebTimer=setTimeout(projGuncelle,300);}
+
+function renderMakro(){
+  const stale=!makroCache||(Date.now()-makroCache.ts)>MAKRO_TTL;
+  if(stale&&!makroFetching) fetchLiveMakro(false);
+  else if(makroCache) paintMakro(makroCache);
+}
+
+function fetchLiveMakro(forced){
+  if(makroFetching)return;
+  if(!forced&&makroCache&&(Date.now()-makroCache.ts)<MAKRO_TTL){paintMakro(makroCache);return;}
+  makroFetching=true;
+  setHtml('tr-makro',loadingTiles(8)); setHtml('kuresel-makro',loadingTiles(6));
+  setStyle('m-freshness','','');setHtml('m-freshness','Güncelleniyor...');
+  setDisabled('m-refresh-btn',true);
+  const today=new Date().toLocaleDateString('tr-TR');
+  const prompt='Bugün '+today+'. Türkiye ve küresel makro verilerini web araması ile bul. SADECE JSON: {"tr":{"faiz":50,"enflasyon":35,"usdtl":45.5,"bist100":10000,"issizlik":9,"buyume":3},"global":{"fed":4.5,"sp500":5800,"nasdaq":18000,"brent":75,"altinons":2600,"dxy":105},"yorum":"2 cümle"}';
+  askClaude(prompt,600,true)
+    .then(text=>{
+      const d=extractFirstJSON(text);
+      if(!d)throw new Error('Veri alınamadı');
+      makroCache={...d,ts:Date.now()};
+      paintMakro(makroCache);
+      if(d.tr&&d.tr.usdtl){usdTL=+d.tr.usdtl;localStorage.setItem(LS_USDTL,usdTL);updateUsdBadge();}
+      setHtml('m-freshness','✓ '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}));
+    })
+    .catch(e=>{setHtml('m-freshness','⚠ '+e.message.slice(0,30)); setHtml('tr-makro','<div class="empty-state">Veri alınamadı</div>'); setHtml('kuresel-makro','');})
+    .finally(()=>{makroFetching=false;setDisabled('m-refresh-btn',false);});
+}
+
+function paintMakro(data){
+  const tile=({t,v,c,cl})=>`<div class="macro-tile"><div class="macro-title">${esc(t)}</div><div class="macro-val ${cl==='green'?'up':cl==='red'?'dn':cl==='amber'?'ne':''}">${esc(v)}</div>${c?`<div class="macro-change">${esc(c)}</div>`:''}</div>`;
+  document.getElementById('tr-makro').innerHTML=(data.tr||[]).map(tile).join('')||errorTiles(8);
+  document.getElementById('kuresel-makro').innerHTML=(data.global||[]).map(tile).join('')||errorTiles(6);
+
+  const fr=document.getElementById('m-freshness');
+  fr.textContent=`✓ Canlı veri — ${data.guncelleme||new Date().toLocaleDateString('tr-TR')} · ${data.kaynak||'web'}`;
+  fr.className='alert-green';
+
+  const perf=data.perf||{labels:['BIST100','Altın(TL)','Nasdaq','S&P500','USD/TL','Para Fonu'],values:[0,0,0,0,0,0]};
+  const barC=['#3fb950','#d29922','#58a6ff','#79c0ff','#a371f7','#6e7681'];
+  if(makroChart) makroChart.destroy();
+  makroChart=new Chart(document.getElementById('m-chart'),{type:'bar',
+    data:{labels:perf.labels,datasets:[{data:perf.values,backgroundColor:perf.values.map((v,i)=>v>=0?barC[i]:'#f85149'),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.parsed.y>0?'+':''}${ctx.parsed.y}% YBB`}}},
+      scales:{x:{ticks:{font:{size:10},color:'#6e7681'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#6e7681',callback:v=>v+'%'},grid:{color:'rgba(48,54,61,.8)'}}}}});
+
+  const risks=data.risk||[];
+  document.getElementById('risk-harita').innerHTML=risks.map(({l,v})=>{
+    const c=v>=65?'var(--red)':v>=45?'var(--amber)':'var(--green)';
+    return `<div class="progress-row"><div class="progress-lbl">${esc(l)}</div><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(v,100)}%;background:${c}"></div></div><div class="progress-val">${v}</div></div>`;
+  }).join('');
+
+  const out=document.getElementById('m-out');
+  out.style.display='block'; out.style.borderLeftColor='var(--green)';
+  out.textContent=data.yorum||'Yorum alınamadı.';
+}
+
+function loadingTiles(n){return Array(n).fill(0).map(()=>`<div class="macro-tile" style="opacity:.4"><div class="macro-title">— — —</div><div class="macro-val ne">yükleniyor</div></div>`).join('');}
+function errorTiles(n){return Array(n).fill(0).map(()=>`<div class="macro-tile"><div class="macro-title">hata</div><div class="macro-val dn">—</div></div>`).join('');}
+
+async function askClaude(prompt, maxTok, useSearch){
+  const body={model:'claude-sonnet-4-20250514',max_tokens:maxTok||1500,messages:[{role:'user',content:prompt}]};
+  if(useSearch) body.tools=[{type:'web_search_20250305',name:'web_search'}];
+  const url=IS_NETLIFY?'/.netlify/functions/claude-proxy':'https://api.anthropic.com/v1/messages';
+  let resp;
+  try{
+    resp=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  }catch(netErr){
+    if(useSearch) return askClaude(prompt,maxTok,false);
+    throw new Error('Bağlantı yok');
+  }
+  if(!resp.ok){
+    if(useSearch) return askClaude(prompt,maxTok,false);
+    let m='HTTP '+resp.status;
+    try{const e=await resp.json();m=e.error?.message||m;}catch(_){}
+    throw new Error(m);
+  }
+  const data=await resp.json();
+  return extractAllText(data);
+}
+
+function tumFiyatSorgula(){
+  toggleFiyatPanel();
+  fetchFiyatlar(true);
+}
+
+
+function renderMakroAI(){
+  const out=$id('m-out'), btn=$id('m-refresh-btn');
+  if(out){out.style.display='block';out.style.borderLeftColor='var(--accent)';out.innerHTML='<div class="spinner"></div> Yorum hazırlanıyor...';}
+  const today=new Date().toLocaleDateString('tr-TR');
+  const m=makroCache||{};
+  const prompt='Bugün '+today+'. Türkiye ve küresel makro ortamı hakkında web araması yaparak güncel, kısa (4-5 cümle) bir piyasa yorumu yaz. Faiz, enflasyon, USD/TL, borsa endeksleri ve küresel risk iştahını değerlendir. Bireysel yatırımcı için ne anlama geldiğini belirt. Türkçe.';
+  askClaude(prompt,500,true)
+    .then(text=>{if(out){out.style.borderLeftColor='var(--green)';out.textContent=text||'Yorum alınamadı.';}})
+    .catch(e=>{if(out){out.style.borderLeftColor='var(--red)';out.textContent='⚠ '+(e.message||'Hata');}});
+}
+
+
+function callClaude(system,user,btnId,outId){
+  const btn=$id(btnId),out=$id(outId);
+  if(btn)btn.disabled=true;
+  if(out){out.style.display='block';out.style.borderLeftColor='var(--accent)';out.innerHTML='<div class="spinner"></div> Değerlendiriliyor...';}
+  askClaude(system+'\n\n'+user,1800)
+    .then(text=>{if(out){out.style.borderLeftColor='var(--green)';out.textContent=text||'Yanıt alınamadı.';}})
+    .catch(e=>{if(out){out.style.borderLeftColor='var(--red)';out.textContent='⚠ '+(e.message||'Hata');}})
+    .finally(()=>{if(btn)btn.disabled=false;});
+}
+
+function ornek(s) {
+  document.getElementById('a-sembol').value = s;
+  aSorguData = null;
+  document.getElementById('a-lookup-result').style.display = 'none';
+  showMod('analiz');
+  analizSorgula();
+}
+
+function toggleAnalizOpts(btn) {
+  const panel = document.getElementById('analiz-opts');
+  const icon  = document.getElementById('analiz-opts-icon');
+  const open  = panel.style.display === 'none' || !panel.style.display;
+  panel.style.display = open ? 'block' : 'none';
+  icon.style.transform = open ? 'rotate(-180deg)' : '';
+}
+
+function aBaglamTemizle() {
+  aSorguData = null;
+  document.getElementById('a-lookup-result').style.display = 'none';
+}
+
+function aBaglamOlustur() {
+  const sembol  = document.getElementById('a-sembol').value.trim().toUpperCase();
+  const tip     = document.getElementById('a-tip').value;
+  const vade    = document.getElementById('a-vade').value;
+  const risk    = document.getElementById('a-risk').value;
+  const pf      = document.getElementById('a-portfoy').value;
+
+  const tipAcik = {
+    kapsamli:'Kapsamlı analiz istiyorum.',
+    teknik:'Teknik analiz odaklı — destek, direnç, trend ve olası senaryo.',
+    temel:'Temel analiz odaklı — bilanço, değerleme, karlılık.',
+    risk_odul:'Risk/ödül analizi istiyorum — ideal giriş noktası, stop-loss seviyesi ve hedef fiyat.',
+    karsilastir:'Sektör ve rakiplerle karşılaştırmalı analiz.'
+  }[tip];
+
+  const vadeAcik = {kisa:'Kısa vadeli (1-4 hafta) düşünüyorum.',orta:'Orta vadeli (1-3 ay) planlıyorum.',uzun:'Uzun vadeli (6 ay ve üzeri) tutmayı düşünüyorum.'}[vade];
+  const riskAcik = {dusuk:'Risk toleransım düşük, koruma odaklı yaklaşıyorum.',orta:'Orta risk toleransıyla dengeli bakıyorum.',yuksek:'Yüksek risk toleransıyla agresif bakıyorum.'}[risk];
+  const pfAcik   = {yok:'Bu hisseyi daha önce almadım, ilk kez değerlendiriyorum.',var:'Bu hisse portföyümde var.',dusunuyorum:'Almayı aktif olarak düşünüyorum.'}[pf];
+
+  let fiyatSatir = '';
+  if (aSorguData) {
+    const sym = aSorguData.para === 'USD' ? '$' : '';
+    fiyatSatir = `Güncel fiyat: ${sym}${(+aSorguData.fiyat).toFixed(2)} ${aSorguData.para||'TL'}` +
+      (aSorguData.degisim != null ? `, gün değişimi: ${(+aSorguData.degisim)>=0?'+':''}${(+aSorguData.degisim).toFixed(2)}%. ` : '. ');
+  }
+
+  const bagiam = [fiyatSatir, pfAcik, tipAcik, vadeAcik, riskAcik].filter(Boolean).join(' ');
+  document.getElementById('a-bagiam').value = bagiam;
+}
+
+function analizSorgula(){
+  const sembol=($id('a-sembol').value||'').trim().toUpperCase();
+  if(!sembol)return;
+  const btn=$id('a-lookup-btn'), res=$id('a-lookup-result');
+  if(btn._q)return; btn._q=true; btn.disabled=true; btn.textContent='…';
+  res.style.display='flex'; res.innerHTML='<span class="spinner"></span>&nbsp;Sorgulanıyor...';
+  const reset=()=>{btn._q=false;btn.disabled=false;btn.textContent='Sorgula';};
+  const today=new Date().toLocaleDateString('tr-TR');
+  const prompt='Bugün '+today+'. "'+sembol+'" için GÜNCEL fiyat ve kısa bilgi web araması ile bul. SADECE JSON: {"isim":"tam ad","fiyat":123.45,"degisim":1.23,"para":"TL","sektor":"sektör","kisa":"1 cümle"}. Başka metin yok.';
+  askClaude(prompt,400,true)
+    .then(text=>{
+      const d=extractFirstJSON(text);
+      if(!d||!d.fiyat)throw new Error('Bulunamadı');
+      aBaglamOlustur&&aBaglamOlustur();
+      res.style.borderColor='var(--accent)';
+      res.innerHTML='✓ '+esc(d.isim||sembol)+' — '+(d.para==='USD'?'$':'')+fmtD(d.fiyat,2)+' '+(d.para||'TL')+(d.sektor?' · '+esc(d.sektor):'');
+    })
+    .catch(e=>{res.style.borderColor='var(--red)';res.style.color='var(--red)';res.textContent='⚠ '+(e.message||'Hata');})
+    .finally(reset);
+}
+
+function analizYap(){
+  const sembol=($id('a-sembol').value||'').trim().toUpperCase();
+  if(!sembol){$id('a-sembol').focus();return;}
+  const tipMap={kapsamli:'Kapsamlı',teknik:'Teknik (destek/direnç/trend)',temel:'Temel (bilanço/değerleme)',risk_odul:'Risk/Ödül (giriş/stop/hedef)',karsilastir:'Rakip karşılaştırması'};
+  const vadeMap={kisa:'Kısa (1-4 hafta)',orta:'Orta (1-3 ay)',uzun:'Uzun (6+ ay)'};
+  const tip=$id('a-tip').value, vade=$id('a-vade').value, bagiam=$id('a-bagiam').value||'';
+  const today=new Date().toLocaleDateString('tr-TR');
+  const btn=$id('a-btn'), out=$id('a-out');
+  btn.disabled=true; out.style.display='block'; out.style.borderLeftColor='var(--accent)';
+  out.innerHTML='<div class="spinner"></div> Analiz yapılıyor...';
+  const prompt='Finansal analist olarak '+sembol+' için '+(tipMap[tip]||'kapsamlı')+' analiz yap ('+vadeMap[vade]+'). Bugün '+today+'. Türkçe, şu başlıklarla: 1) Güncel durum 2) Güçlü yönler 3) Riskler ve stop-loss 4) Teknik seviyeler 5) Senaryolar 6) Sonuç.'+(bagiam?' Ek bağlam: '+bagiam:'')+' Sonda: "Bu yatırım tavsiyesi değildir."';
+  askClaude(prompt,800,true)
+    .then(text=>{ if(!text)throw new Error('Boş yanıt'); out.style.borderLeftColor='var(--green)'; out.textContent=text; })
+    .catch(e=>{ out.style.borderLeftColor='var(--red)'; out.textContent='⚠ '+(e.message||'Hata'); })
+    .finally(()=>{ btn.disabled=false; });
+}
+
+function portfoyDegerlendir(){
+  if(!portfolio.length){const o=$id('pf-ai-out')||$id('pf-ai-out2');if(o){o.style.display='block';o.style.borderLeftColor='var(--amber)';o.textContent='⚠ Önce portföye varlık ekle.';}return;}
+  const td=totDegerTL();
+  const ozet=portfolio.map(h=>{
+    const d=tlDegeri(h),f=guncelFiyat(h);
+    return h.sembol+' ['+(h.kat||'diger')+', '+h.para+', adet:'+h.adet+', maliyet:'+h.maliyet+(f?', fiyat:'+f:', fiyat:bilinmiyor')+(d?', değer:'+fmt(d)+'TL %'+(d/td*100).toFixed(0):'')+']';
+  }).join('; ');
+  const today=new Date().toLocaleDateString('tr-TR');
+  const btn=$id('pf-ai-btn')||$id('pf-ai-btn2'), out=$id('pf-ai-out')||$id('pf-ai-out2');
+  if(btn)btn.disabled=true;
+  if(out){out.style.display='block';out.style.borderLeftColor='var(--accent)';out.innerHTML='<div class="spinner"></div> Değerlendiriliyor...';}
+  const prompt='Kıdemli portföy danışmanı olarak şu portföyü değerlendir. Bugün '+today+', Türkiye. Portföydeki TÜM varlıkları TEK TEK ele al, hiçbirini atlama ('+portfolio.length+' varlık): '+ozet+'. Fiyatı bilinmeyenler için kendi bilginle tahmin yap. Toplam '+fmt(td)+' TL, USD/TL '+fmtD(usdTL,2)+'. Şu açılardan: 1) Çeşitlendirme 2) Kur/enflasyon koruması 3) Risk konsantrasyonu 4) Güçlü yönler 5) 3 somut öneri 6) 3M TL/10 yıl hedefine uyum. Kısa, net, Türkçe. Sonda yasal uyarı.';
+  askClaude(prompt,1200)
+    .then(text=>{if(!text)throw new Error('Boş yanıt'); if(out){out.style.borderLeftColor='var(--green)';out.textContent=text;}})
+    .catch(e=>{if(out){out.style.borderLeftColor='var(--red)';out.textContent='⚠ '+(e.message||'Hata');}})
+    .finally(()=>{if(btn)btn.disabled=false;});
+}
+
+function kararAI(){
+  const metin=($id('k-metin').value||'').trim();
+  if(!metin){$id('k-metin').focus();return;}
+  const tipMap={giris:'Giriş kararı',cikis:'Çıkış kararı',kriz:'Kriz senaryosu',dagilim:'Portföy dağılımı',psikoloji:'Yatırım psikolojisi'};
+  const tip=(typeof kararTipi!=='undefined'?kararTipi:'giris');
+  const today=new Date().toLocaleDateString('tr-TR');
+  const btn=$id('k-btn'), out=$id('k-out');
+  btn.disabled=true; out.style.display='block'; out.style.borderLeftColor='var(--accent)';
+  out.innerHTML='<div class="spinner"></div> Değerlendiriliyor...';
+  const prompt='Portföy yöneticisi ve yatırım psikolojisi uzmanı olarak değerlendir. Konu: '+(tipMap[tip]||'Giriş kararı')+'. Bugün '+today+'. Kullanıcı psikolog, davranışsal finans terimlerini anlıyor. Şu çerçeveyle: 1) Durumu anla 2) Duygusal tetikleyiciler (FOMO, kayıptan kaçınma) 3) Analiz soruları 4) Senaryolar (iyi/kötü/nötr) 5) Net karar önerisi 6) Davranışsal ipucu. Türkçe, empatik ama keskin. Sonda yasal uyarı.\n\nDurum: '+metin;
+  askClaude(prompt,800)
+    .then(text=>{if(!text)throw new Error('Boş yanıt'); out.style.borderLeftColor='var(--green)'; out.textContent=text;})
+    .catch(e=>{out.style.borderLeftColor='var(--red)'; out.textContent='⚠ '+(e.message||'Hata');})
+    .finally(()=>{btn.disabled=false;});
+}
+
+function projAI(){
+  const ay=document.getElementById('p-aylik').value,zam=document.getElementById('p-zam').value,yil=document.getElementById('p-yil').value,g2=document.getElementById('p-g2').value;
+  const fv=Math.round(calcFV(+ay,+zam,+g2,+yil)),yat=Math.round(totalYat(+ay,+zam,+yil));
+  callClaude(
+    `Gerçekçi finansal planlama koçusun. Türkiye 2026 koşulları.
+Değerlendir: %${g2} getiri gerçekçi mi→enflasyon etkisi→${fv>=HEDEF_TL?'hedef ulaşılabilir':'hedefe ulaşmak için ne değişmeli'}→kritik başarı→3 öneri→motivasyon.
+Kısa, motive edici.`,
+    `Aylık:${ay}TL | Zam:%${zam} | Getiri:%${g2} | ${yil}yıl → ${fmt(fv)}TL (yatırılan:${fmt(yat)}TL)`,
+    'p-ai-btn','p-out');
+}
+
+function renderSimulator() {
+  const hedef  = parseNum(document.getElementById('sim-hedef')?.value||'3000000') || 3000000;
+  const getiri = parseFloat(document.getElementById('sim-getiri')?.value||'15') || 15;
+  const ay     = parseNum(document.getElementById('p-aylik')?.value||'5000') || 5000;
+  const zam    = parseFloat(document.getElementById('p-zam')?.value||'20') || 20;
+
+  const senaryolar = [
+    {l:'Kötümser (%5)',  g:5,  cls:'red'},
+    {l:'Gerçekçi (%15)', g:15, cls:'green'},
+    {l:'İyimser (%25)',  g:25, cls:'blue'},
+  ];
+
+  document.getElementById('sim-sonuc').innerHTML = senaryolar.map(({l,g,cls}) => {
+    const yil = hesaplaHedefYil(hedef, ay, zam, g);
+    const v   = yil ? `${yil} yıl` : '>40 yıl';
+    const s   = yil ? `~${new Date().getFullYear()+yil}` : 'Hedef uzak';
+    return `<div class="met ${cls}"><div class="met-lbl">${l}</div><div class="met-val" style="color:var(--${cls==='green'?'green':cls==='red'?'red':'blue'})">${v}</div><div class="met-sub">${s}</div></div>`;
+  }).join('');
+}
+
+function showToast(msg, duration=3000) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), duration);
+}
+
+function portfolyoDısaAktar() {
+  const data = {
+    version: 4,
+    ts: Date.now(),
+    exportedAt: new Date().toLocaleString('tr-TR'),
+    portfolio,
+    islemler,
+    hedefDagilim,
+    notlar: localStorage.getItem(LS_NOTES) || '',
+    usdTL,
+    uid: localStorage.getItem('pf_uid'),
+  };
+  const json = JSON.stringify(data, null, 2);
+  const blob = new Blob([json], {type: 'application/json'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = `YatirimAI_Portfoy_${new Date().toISOString().split('T')[0]}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showSyncStatus('✓ İndirildi', 'ok');
+}
+
+function portfolyoIceriAktar(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.portfolio || !Array.isArray(data.portfolio)) {
+        showToast('⚠ Geçersiz dosya formatı'); return;
+      }
+      portfolio     = data.portfolio.map(h => ({para:'TL', kat:'bist', ...h}));
+      if (data.uid) localStorage.setItem('pf_uid', data.uid);
+      if (data.islemler)     islemler     = data.islemler;
+      if (data.hedefDagilim) hedefDagilim = data.hedefDagilim;
+      if (data.notlar)       { localStorage.setItem(LS_NOTES, data.notlar); loadNotes(); }
+      if (data.usdTL)        { usdTL = +data.usdTL; localStorage.setItem(LS_USDTL, usdTL); updateUsdBadge(); }
+      nextId = Math.max(...portfolio.map(h => h.id), 0) + 1;
+      savePortfolio();
+      renderPortfoy();
+      showSyncStatus('✓ İçe aktarıldı', 'ok');
+      showToast(`✓ ${portfolio.length} varlık yüklendi`);
+    } catch(err) {
+      showToast('⚠ Dosya okunamadı: ' + err.message);
+    }
+    input.value = ''; // reset input so same file can be re-imported
+  };
+  reader.readAsText(file);
+}
+
+function openSidebar(){$id('sidebar').classList.add('open');$id('mob-overlay').classList.add('open');}
+function closeSidebar(){$id('sidebar')?.classList.remove('open');$id('mob-overlay')?.classList.remove('open');}
+function toggleLang(){const h=document.documentElement,en=h.getAttribute('data-lang')==='en';h.setAttribute('data-lang',en?'tr':'en');($id('lang-label')||{}).textContent=en?'EN':'TR';}
+
+function renderDashboard(){
+  setTimeout(renderTarihceChart,50);
+  const td=totDegerTL(),tm=totMaliyet(),kz=td-tm,kzP=tm>0?kz/tm*100:0,usdTot=totUSD();
+  setHtml('dash-metrics',[
+    {l:'Toplam Değer',v:fmt(td)+' TL',s:'Tüm varlıklar',c:''},
+    {l:'Kar / Zarar',v:(kz>=0?'+':'')+fmt(kz)+' TL',s:fmtP(kzP),c:kz>=0?'green':'red'},
+    {l:'USD Değer',v:'$'+fmtD(usdTot,2),s:fmt(usdTot*usdTL)+' TL',c:'gold'},
+    {l:'Varlık Sayısı',v:portfolio.length,s:'enstrüman',c:'blue'},
+  ].map(({l,v,s,c})=>`<div class="metric-card ${c}"><div class="metric-lbl">${l}</div><div class="metric-val" style="${c?`color:var(--${c==='green'?'green':c==='red'?'red':c==='gold'?'gold':'blue'})`:''};">${v}</div><div class="metric-sub">${s}</div></div>`).join(''));
+
+  const sorted=[...portfolio].sort((a,b)=>tlDegeri(b)-tlDegeri(a));
+  const pfEl=$id('dash-pf-list');
+  if(!portfolio.length){if(pfEl)pfEl.innerHTML='<div class="empty-state" style="padding:24px">Portföy boş</div>';return;}
+  if(pfEl)pfEl.innerHTML=sorted.slice(0,6).map(h=>{
+    const d=tlDegeri(h),m=(h.para==='USD'?h.maliyet*usdTL:h.maliyet)*h.adet,kz2=d-m,kzP2=m>0?kz2/m*100:0,col=colorOf(h);
+    return `<div class="portfolio-item"><div class="pf-icon" style="background:${col}22;color:${col}">${esc(h.sembol).slice(0,4)}</div><div class="pf-info"><div class="pf-name">${esc(h.sembol)} <span class="cur-badge cur-${h.para==='USD'?'usd':'tl'}">${h.para}</span></div><div class="pf-sub">${esc(h.isim)}</div></div><div class="pf-right"><div class="pf-val">${fmt(d)} TL</div><div class="pf-chg" style="color:${kzP2>=0?'var(--green)':'var(--red)'}">${kzP2>=0?'+':''}${fmtD(kzP2,1)}%</div></div></div>`;
+  }).join('');
+
+  renderDashPie();
+
+  const pct=Math.min(td/HEDEF_TL*100,100);
+  setHtml('dash-hedef-bar',`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px"><span style="color:var(--text1)">${fmt(td)} TL</span><span style="color:var(--text3)">${fmtD(pct,1)}% — hedef: ${fmt(HEDEF_TL)} TL</span></div><div class="progress-wrap" style="height:8px"><div class="progress-fill" style="width:${pct}%"></div></div>`);
+
+  const isEl=$id('dash-son-islemler');
+  if(isEl){
+    if(!islemler.length){isEl.innerHTML='<div class="empty-state" style="padding:20px">İşlem yok</div>';}
+    else{const tc={'al':'var(--green)','sat':'var(--red)','temttu':'var(--blue)','ekle':'var(--gold)'};
+      isEl.innerHTML=islemler.slice(0,5).map(i=>`<div class="gecmis-row"><span style="color:${tc[i.tip]||'var(--text2)'};font-weight:700;font-size:11px;width:32px">${i.tip.toUpperCase()}</span><span style="font-family:var(--mono);font-weight:600;width:60px">${esc(i.sembol)}</span><span style="color:var(--text2);flex:1;font-size:11px">${i.tarih}</span><span style="font-family:var(--mono);font-size:11px">${fmt(i.toplam)} ${i.para}</span></div>`).join('');}
+  }
+}
+
+let dashPieChart=null;
+function renderDashPie(){
+  if(typeof Chart==='undefined') return;
+  const el=$id('dash-pie'); if(!el) return;
+  try{if(dashPieChart)dashPieChart.destroy();}catch(e){}
+  const td=totDegerTL(); if(!td||!portfolio.length) return;
+  const COLS=['#22d67a','#60a5fa','#f0b429','#a78bfa','#ff4d6d','#34d399','#f87171','#fbbf24'];
+  const LBLS={bist:'BIST',bist_etf:'BIST ETF',yabanci:'ABD',altin:'Altın',altin_fon:'Altın Fonu',nakit:'Nakit',karma_fon:'Karma',hisse_fon:'Hisse',doviz:'Döviz',diger:'Diğer'};
+  const g={};portfolio.forEach(h=>{const k=h.kat||'diger';g[k]=(g[k]||0)+tlDegeri(h);});
+  const e=Object.entries(g).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  try{dashPieChart=new Chart(el,{type:'doughnut',data:{labels:e.map(([k])=>LBLS[k]||k),datasets:[{data:e.map(([,v])=>+(v/td*100).toFixed(1)),backgroundColor:e.map((_,i)=>COLS[i%COLS.length]),borderWidth:2,borderColor:'#111822',hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: %${c.parsed}`}}}}});}catch(ex){console.warn('dashPie:',ex.message);}
+  setHtml('dash-legend',e.map(([k,v],i)=>`<div class="legend-item"><div class="legend-dot" style="background:${COLS[i%COLS.length]}"></div><span class="legend-lbl">${LBLS[k]||k}</span><span class="legend-val">${fmtD(v/td*100,1)}%</span></div>`).join(''));
+}
+
+function dashHizliAnaliz(){
+  const s=($id('dash-sembol')?.value||'').trim().toUpperCase();
+  if(!s)return;
+  $id('a-sembol').value=s;
+  showMod('analiz');
+  setTimeout(()=>analizYap(),100);
+}
+
+function portfoyDegerlendir2(){
+  const b2=$id('pf-ai-btn2'),o2=$id('pf-ai-out2');
+  if(b2)b2.id='pf-ai-btn'; if(o2)o2.id='pf-ai-out';
+  portfoyDegerlendir();
+  if(b2)b2.id='pf-ai-btn2'; if(o2)o2.id='pf-ai-out2';
+}
+
+
+function safeNewChart(canvasId, config) {
+  if (typeof Chart === 'undefined') return null;
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return null;
+  return new Chart(canvas, config);
+}
+
+loadNotes();
+const _ry=$id('reel-yil'); if(_ry) _ry.value=new Date().getFullYear();
+renderDashboard();
+renderPortfoy();
+if("serviceWorker" in navigator && IS_NETLIFY){try{navigator.serviceWorker.register("sw.js");}catch(e){}}
+renderSimulator();
+checkAndFetchPrices();
+loadFromLocal();
+
+function initCharts() {
+  try { projGuncelle(); } catch(e) { console.warn('projGuncelle:', e.message); }
+}
+if (window._chartReady || typeof Chart !== 'undefined') {
+  initCharts();
+} else {
+  window._initChartsCb = initCharts;
+}
+
+function saveIslemler() { localStorage.setItem(LS_ISLEMLER, JSON.stringify(islemler)); }
+
+function openIslem() {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('is-tip').value   = 'al';
+  document.getElementById('is-tarih').value = today;
+  ['is-sembol','is-adet','is-fiyat','is-toplam','is-not'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('islem-overlay').classList.add('open');
+  document.getElementById('is-sembol').focus();
+}
+
+function closeIslem() { document.getElementById('islem-overlay').classList.remove('open'); }
+
+function isHesapla() {
+  const adet  = parseNum(document.getElementById('is-adet').value)  || 0;
+  const fiyat = parseNum(document.getElementById('is-fiyat').value) || 0;
+  document.getElementById('is-toplam').value = adet > 0 && fiyat > 0 ? (adet * fiyat).toFixed(2) : '';
+}
+
+function kaydetIslem() {
+  const tip    = document.getElementById('is-tip').value;
+  const tarih  = document.getElementById('is-tarih').value;
+  const sembol = document.getElementById('is-sembol').value.trim().toUpperCase();
+  const para   = document.getElementById('is-para').value;
+  const adet   = parseNum(document.getElementById('is-adet').value)  || 0;
+  const fiyat  = parseNum(document.getElementById('is-fiyat').value) || 0;
+  const not_   = document.getElementById('is-not').value.trim();
+
+  if (!sembol || !tarih || adet <= 0 || fiyat <= 0) {
+    document.getElementById('is-sembol').focus(); return;
+  }
+
+  islemler.unshift({ id: nextIslemId++, tip, tarih, sembol, para, adet, fiyat, toplam: adet*fiyat, not: not_ });
+  saveIslemler();
+  closeIslem();
+  renderGecmis();
+}
+
+function silIslem(id) {
+  const row = document.querySelector(`tr[data-islem="${id}"]`);
+  if (!row) return;
+  if (row.dataset.confirming === '1') {
+    islemler = islemler.filter(i => i.id !== id);
+    saveIslemler(); renderGecmis(); return;
+  }
+  row.dataset.confirming = '1';
+  const last = row.querySelector('td:last-child');
+  last.innerHTML = `<div class="gap8" style="justify-content:flex-end">
+    <span style="font-size:11px;color:var(--red)">Emin?</span>
+    <button class="btn btn-sm btn-danger" onclick="silIslem(${id})">Sil</button>
+    <button class="btn btn-sm" onclick="renderGecmis()">İptal</button>
+  </div>`;
+  setTimeout(() => renderGecmis(), 4000);
+}
+
+function renderGecmis() {
+  const filtre = document.getElementById('gecmis-filtre')?.value || '';
+
+  if (islemler.length === 0) {
+    document.getElementById('gecmis-empty').style.display = 'block';
+    document.getElementById('gecmis-tablo-kart').style.display = 'none';
+    document.getElementById('gecmis-analiz-kart').style.display = 'none';
+    document.getElementById('gecmis-metrikler').innerHTML = '';
+    return;
+  }
+  document.getElementById('gecmis-empty').style.display = 'none';
+  document.getElementById('gecmis-tablo-kart').style.display = 'block';
+  document.getElementById('gecmis-analiz-kart').style.display = 'block';
+
+  const semboller = [...new Set(islemler.map(i=>i.sembol))].sort();
+  const sel = document.getElementById('gecmis-filtre');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">Tüm varlıklar</option>' +
+    semboller.map(s=>`<option value="${s}" ${s===cur?'selected':''}>${s}</option>`).join('');
+
+  const gorunen = filtre ? islemler.filter(i=>i.sembol===filtre) : islemler;
+
+  const toplam_al  = islemler.filter(i=>i.tip==='al').reduce((s,i)=>s+(i.para==='USD'?i.toplam*usdTL:i.toplam),0);
+  const toplam_sat = islemler.filter(i=>i.tip==='sat').reduce((s,i)=>s+(i.para==='USD'?i.toplam*usdTL:i.toplam),0);
+  const en_cok = Object.entries(islemler.reduce((acc,i)=>{acc[i.sembol]=(acc[i.sembol]||0)+1;return acc;},{}))
+    .sort((a,b)=>b[1]-a[1])[0]?.[0] || '—';
+
+  document.getElementById('gecmis-metrikler').innerHTML = [
+    {l:'Toplam İşlem',    v:islemler.length,         s:'kayıt',          cls:''},
+    {l:'Toplam Alım',     v:fmt(toplam_al)+' TL',    s:'Al işlemleri',   cls:'green'},
+    {l:'Toplam Satış',    v:fmt(toplam_sat)+' TL',   s:'Sat işlemleri',  cls:'red'},
+    {l:'En Çok İşlem',   v:en_cok,                   s:'varlık',         cls:'blue'},
+  ].map(({l,v,s,cls})=>`<div class="met ${cls}"><div class="met-lbl">${l}</div><div class="met-val"${cls?` style="color:var(--${cls})"`:''}>${v}</div><div class="met-sub">${s}</div></div>`).join('');
+
+  document.getElementById('gecmis-tbody').innerHTML = gorunen.map(i => {
+    const tipBadge = `<span class="badge-${i.tip}">${i.tip.toUpperCase()}</span>`;
+    const toplam   = i.para==='USD' ? `$${fmtD(i.toplam,2)}` : `${fmt(i.toplam)} TL`;
+    return `<tr data-islem="${i.id}">
+      <td>${i.tarih}</td>
+      <td>${tipBadge}</td>
+      <td style="font-weight:500;color:var(--text)">${esc(i.sembol)} <span class="cur-badge ${i.para==='USD'?'cur-usd':'cur-tl'}">${i.para}</span></td>
+      <td class="r">${fmtD(i.adet,4)}</td>
+      <td class="r">${i.para==='USD'?'$':''}${fmtD(i.fiyat,2)}</td>
+      <td class="r" style="font-weight:500">${toplam}</td>
+      <td style="font-size:11px;color:var(--text3)">${esc(i.not||'')}</td>
+      <td class="r"><button class="btn btn-sm btn-danger" onclick="silIslem(${i.id})">✕</button></td>
+    </tr>`;
+  }).join('');
+
+  const sembolSayisi = {};
+  islemler.forEach(i => { sembolSayisi[i.sembol] = (sembolSayisi[i.sembol]||0)+1; });
+  const tekrarlar = Object.entries(sembolSayisi).filter(([,n])=>n>=3).sort((a,b)=>b[1]-a[1]);
+  const alSayisi  = islemler.filter(i=>i.tip==='al').length;
+  const satSayisi = islemler.filter(i=>i.tip==='sat').length;
+
+  let analiz = '';
+  if (tekrarlar.length) {
+    analiz += `<div class="alert-amber" style="margin-bottom:8px">🔄 <b>Sık tekrar:</b> ${tekrarlar.map(([s,n])=>`${s} (${n}x)`).join(', ')} — alım/satım döngüsü var mı?</div>`;
+  }
+  if (satSayisi > 0 && alSayisi / satSayisi < 1.5) {
+    analiz += `<div class="alert-amber" style="margin-bottom:8px">📊 Al/Sat oranı: ${alSayisi}/${satSayisi} — satış sıklığı yüksek. Uzun vadeli stratejiye uygun mu?</div>`;
+  }
+  if (!analiz) {
+    analiz = '<div class="alert-green">✓ İşlem geçmişin sağlıklı görünüyor — aşırı işlem veya panik satışı sinyali yok.</div>';
+  }
+  document.getElementById('gecmis-analiz').innerHTML = analiz;
+}
+
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeIslem(); });
+document.getElementById('islem-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('islem-overlay')) closeIslem();
+});
+
+function renderReel() {
+  const enflasyon = (parseFloat(document.getElementById('reel-enflasyon').value) || 34) / 100;
+  const aylar     = parseInt(document.getElementById('reel-ay').value) || 12;
+  const yilKesri  = aylar / 12;
+
+  const td = totDegerTL();
+  const tm = totMaliyet();
+  const nominalGetiri  = tm > 0 ? (td - tm) / tm * 100 : 0;
+  const enflasyonEtkisi = (Math.pow(1 + enflasyon, yilKesri) - 1) * 100;
+  const reelGetiri     = ((1 + nominalGetiri/100) / (1 + enflasyonEtkisi/100) - 1) * 100;
+  const reelDeger      = tm * Math.pow(1 + enflasyon, yilKesri); // TM'nin bugünkü enflasyon değeri
+
+  document.getElementById('reel-metrikler').innerHTML = [
+    {l:'Nominal Getiri',    v:fmtP(nominalGetiri),    s:'Toplam TL artışı',      cls: nominalGetiri>=0?'green':'red'},
+    {l:'Enflasyon Kaybı',  v:'-'+fmtD(enflasyonEtkisi,1)+'%', s:`${aylar} ayda %${(enflasyon*100).toFixed(0)} enflasyon`, cls:'red'},
+    {l:'Reel Getiri',       v:fmtP(reelGetiri),       s:'Gerçek satın alma gücü', cls: reelGetiri>=0?'green':'red'},
+    {l:'Enflasyonlu Maliyet', v:fmt(reelDeger)+' TL', s:`${aylar} ay sonraki değer`, cls:'amber'},
+  ].map(({l,v,s,cls})=>`<div class="met ${cls}"><div class="met-lbl">${l}</div><div class="met-val" style="color:var(--${cls==='green'?'green':cls==='red'?'red':'amber'})">${v}</div><div class="met-sub">${s}</div></div>`).join('');
+
+  try { if (reelChart) reelChart.destroy(); } catch(e) {}
+  const labels = Array.from({length:aylar+1},(_,i)=>`Ay ${i}`);
+  const nomData = labels.map((_,i) => {
+    const progress = i / aylar;
+    return Math.round(tm * (1 + (nominalGetiri/100) * progress));
+  });
+  const enflData = labels.map((_,i) => {
+    return Math.round(tm * Math.pow(1 + enflasyon, i/12));
+  });
+  const reelData = nomData.map((n,i) => Math.round(n - (enflData[i] - tm)));
+
+  try {
+  reelChart = new Chart(document.getElementById('reel-chart'), {
+    type:'line',
+    data:{labels, datasets:[
+      {label:'Portföy Değeri (TL)',data:nomData,borderColor:'#3fb950',backgroundColor:'rgba(63,185,80,.06)',fill:true,tension:.3,pointRadius:1,borderWidth:2},
+      {label:'Enflasyon ile Eriyenin TL Değeri',data:enflData,borderColor:'#f85149',borderDash:[4,3],tension:.3,pointRadius:0,borderWidth:1.5},
+      {label:'Reel Değer',data:reelData,borderColor:'#58a6ff',backgroundColor:'rgba(88,166,255,.04)',fill:true,tension:.3,pointRadius:1,borderWidth:1.5},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{font:{size:11},color:'#8b949e',boxWidth:10}},tooltip:{callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmt(ctx.parsed.y)} TL`}}},
+      scales:{x:{ticks:{font:{size:9},color:'#6e7681',maxTicksLimit:13},grid:{color:'rgba(48,54,61,.8)'}},
+        y:{ticks:{font:{size:10},color:'#6e7681',callback:v=>v>=1e6?(v/1e6).toFixed(1)+'M':(v/1000).toFixed(0)+'K'},grid:{color:'rgba(48,54,61,.8)'}}}}
+  });
+  } catch(e) { console.warn("Chart init failed:", e.message); }
+
+  document.getElementById('reel-tbody').innerHTML = portfolio.map(h => {
+    const deger  = tlDegeri(h);
+    const mal    = (h.para==='USD' ? h.maliyet*usdTL : h.maliyet) * h.adet;
+    const nom    = mal > 0 ? (deger-mal)/mal*100 : 0;
+    const enfl   = (Math.pow(1+enflasyon, yilKesri)-1)*100;
+    const reel   = ((1+nom/100)/(1+enfl/100)-1)*100;
+    const cls    = reel>=0?'reel-pos':'reel-neg';
+    const durum  = reel>=5?'💚 Kazandırıyor':reel>=0?'🟡 Nötr':'🔴 Kaybettiriyor';
+    return `<tr>
+      <td><div style="font-weight:500;color:${colorOf(h)}">${esc(h.sembol)}</div><div class="tbl-sub">${esc(h.isim)}</div></td>
+      <td class="r">${fmt(mal)} TL</td>
+      <td class="r">${fmt(deger)} TL</td>
+      <td class="r ${nom>=0?'reel-pos':'reel-neg'}">${fmtP(nom)}</td>
+      <td class="r reel-neg">-${fmtD(enfl,1)}%</td>
+      <td class="r ${cls}" style="font-weight:600">${fmtP(reel)}</td>
+      <td>${durum}</td>
+    </tr>`;
+  }).join('');
+}
+
+const KAT_LABELS = {
+  bist:'BIST Hisse', bist_etf:'BIST ETF', yabanci:'ABD/Yabancı',
+  altin:'Gram Altın', altin_fon:'Altın Fonu', nakit:'Para Fonu',
+  karma_fon:'Karma Fon', hisse_fon:'Hisse Fonu', doviz:'Döviz', diger:'Diğer'
+};
+const KAT_COLORS_ARR = ['#3fb950','#56d364','#58a6ff','#d29922','#e3b341','#8b949e','#a371f7','#79c0ff','#f0883e','#6e7681'];
+
+function kaydetHedef() {
+  const keys = Object.keys(KAT_LABELS);
+  const vals = {};
+  let toplam = 0;
+  keys.forEach(k => {
+    const v = parseFloat(document.getElementById('hd-'+k)?.value) || 0;
+    vals[k] = v; toplam += v;
+  });
+  if (Math.abs(toplam - 100) > 0.5) {
+    document.getElementById('hedef-toplam-label').textContent = `⚠ Toplam: %${toplam.toFixed(1)} — %100 olmalı`;
+    document.getElementById('hedef-toplam-label').style.color = 'var(--red)';
+    return;
+  }
+  hedefDagilim = vals;
+  localStorage.setItem(LS_HEDEF, JSON.stringify(hedefDagilim));
+  document.getElementById('hedef-toplam-label').textContent = '✓ Hedef kaydedildi';
+  document.getElementById('hedef-toplam-label').style.color = 'var(--green)';
+  renderHedefDagilim();
+}
+
+function hedefToplamGuncelle() {
+  const keys = Object.keys(KAT_LABELS);
+  let toplam = 0;
+  keys.forEach(k => { toplam += parseFloat(document.getElementById('hd-'+k)?.value) || 0; });
+  const lbl = document.getElementById('hedef-toplam-label');
+  const ok  = Math.abs(toplam-100) <= 0.5;
+  lbl.textContent = `Toplam: %${toplam.toFixed(1)}${ok?' ✓':''}`;
+  lbl.style.color = ok ? 'var(--green)' : 'var(--red)';
+}
+
+function renderHedefDagilim() {
+  const keys  = Object.keys(KAT_LABELS);
+  const td    = totDegerTL();
+
+  document.getElementById('hedef-inputs').innerHTML =
+    `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">` +
+    keys.map(k => `
+      <div style="background:var(--bg3);border-radius:var(--r);padding:8px 10px">
+        <label style="color:var(--text2);font-size:11px">${KAT_LABELS[k]}</label>
+        <div style="display:flex;align-items:center;gap:4px;margin-top:4px">
+          <input type="number" id="hd-${k}" value="${hedefDagilim[k]||0}" min="0" max="100" step="1"
+            style="width:100%;font-family:var(--font-mono);font-size:14px" oninput="hedefToplamGuncelle()"/>
+          <span style="font-size:12px;color:var(--text3)">%</span>
+        </div>
+      </div>`).join('') + '</div>';
+
+  hedefToplamGuncelle();
+
+  const gercek = {};
+  keys.forEach(k => gercek[k] = 0);
+  portfolio.forEach(h => {
+    const key = h.kat || 'diger';
+    if (gercek[key] !== undefined) gercek[key] += tlDegeri(h) / (td||1) * 100;
+    else gercek['diger'] = (gercek['diger']||0) + tlDegeri(h)/(td||1)*100;
+  });
+
+  const hedefVals = keys.map(k=>hedefDagilim[k]||0).filter(v=>v>0);
+  const hedefLbls = keys.filter(k=>(hedefDagilim[k]||0)>0).map(k=>KAT_LABELS[k]);
+  const hedefClrs = keys.map((_,i)=>KAT_COLORS_ARR[i%KAT_COLORS_ARR.length]).filter((_,i)=>(hedefDagilim[keys[i]]||0)>0);
+
+  try { if (hedefPieChart) hedefPieChart.destroy(); } catch(e) {}
+  try {
+  hedefPieChart = new Chart(document.getElementById('hedef-pie'),{
+    type:'doughnut',
+    data:{labels:hedefLbls,datasets:[{data:hedefVals,backgroundColor:hedefClrs,borderWidth:2,borderColor:'#161b22',hoverOffset:4}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+      plugins:{legend:{display:true,position:'right',labels:{font:{size:10},color:'#8b949e',boxWidth:8,padding:6}},
+        tooltip:{callbacks:{label:ctx=>` ${ctx.label}: %${ctx.parsed}`}}}}
+  });
+  } catch(e) { console.warn("Chart init failed:", e.message); }
+
+  const gercekVals = keys.map(k=>+gercek[k].toFixed(1)).filter(v=>v>0);
+  const gercekLbls = keys.filter(k=>gercek[k]>0).map(k=>KAT_LABELS[k]);
+  const gercekClrs = keys.map((_,i)=>KAT_COLORS_ARR[i%KAT_COLORS_ARR.length]).filter((_,i)=>gercek[keys[i]]>0);
+
+  try { if (gercekPieChart) gercekPieChart.destroy(); } catch(e) {}
+  try {
+  gercekPieChart = new Chart(document.getElementById('gercek-pie'),{
+    type:'doughnut',
+    data:{labels:gercekLbls,datasets:[{data:gercekVals,backgroundColor:gercekClrs,borderWidth:2,borderColor:'#161b22',hoverOffset:4}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+      plugins:{legend:{display:true,position:'right',labels:{font:{size:10},color:'#8b949e',boxWidth:8,padding:6}},
+        tooltip:{callbacks:{label:ctx=>` ${ctx.label}: %${ctx.parsed}`}}}}
+  });
+  } catch(e) { console.warn("Chart init failed:", e.message); }
+
+  const aylikBütce = parseNum(document.getElementById('p-aylik')?.value||'5000') || 5000;
+  let sapmalar = '', öneriler = '', dengeleme = false;
+
+  keys.forEach((k,i) => {
+    const h = hedefDagilim[k] || 0;
+    const g = gercek[k] || 0;
+    if (h === 0 && g === 0) return;
+    const sapma = g - h;
+    const renk  = Math.abs(sapma) > 5 ? (sapma > 0 ? 'var(--amber)' : 'var(--blue)') : 'var(--green)';
+    const fillW = Math.min(g, 100);
+    const hedefX= Math.min(h, 100);
+    sapmalar += `<div class="sapma-row">
+      <div class="sapma-lbl">${KAT_LABELS[k]}</div>
+      <div class="sapma-bar-wrap">
+        <div class="sapma-fill" style="width:${fillW}%;background:${renk}"></div>
+        <div class="sapma-hedef" style="left:${hedefX}%"></div>
+      </div>
+      <div class="sapma-pcts">
+        <span style="color:${renk}">${g.toFixed(1)}%</span>
+        <span style="color:var(--text3)">/ ${h}%</span>
+        <span style="color:${Math.abs(sapma)>5?(sapma>0?'var(--amber)':'var(--blue)'):'var(--text3)'}">
+          ${sapma>=0?'+':''}${sapma.toFixed(1)}%
+        </span>
+      </div>
+    </div>`;
+
+    if (sapma < -3) {
+      const tlEkle = Math.round(td * Math.abs(sapma) / 100);
+      öneriler += `<div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:var(--r);margin-bottom:6px;font-size:13px">
+        <span>📈 <b>${KAT_LABELS[k]}</b> düşük (${g.toFixed(1)}% / hedef ${h}%)</span>
+        <span style="color:var(--blue);font-family:var(--font-mono)">+${fmt(tlEkle)} TL ekle</span>
+      </div>`;
+      dengeleme = true;
+    } else if (sapma > 5) {
+      öneriler += `<div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:var(--r);margin-bottom:6px;font-size:13px">
+        <span>⚖️ <b>${KAT_LABELS[k]}</b> yüksek (${g.toFixed(1)}% / hedef ${h}%)</span>
+        <span style="color:var(--amber);font-family:var(--font-mono)">bu ay buraya ekleme</span>
+      </div>`;
+    }
+  });
+
+  const eksikler = keys.filter(k=>(gercek[k]||0) < (hedefDagilim[k]||0) - 1);
+  let budgetOneri = '';
+  if (eksikler.length > 0 && aylikBütce > 0) {
+    const topSapma = eksikler.reduce((s,k)=>s+((hedefDagilim[k]||0)-(gercek[k]||0)),0);
+    budgetOneri = eksikler.map(k => {
+      const s = (hedefDagilim[k]||0) - (gercek[k]||0);
+      const tutar = Math.round(aylikBütce * s / topSapma);
+      return `<div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:var(--r);margin-bottom:6px;font-size:13px">
+        <span>${KAT_LABELS[k]}</span>
+        <span style="color:var(--green);font-family:var(--font-mono);font-weight:600">${fmt(tutar)} TL</span>
+      </div>`;
+    }).join('');
+  } else if (!dengeleme) {
+    budgetOneri = '<div class="alert-green">✓ Portföyün hedefe çok yakın — aylık alımları orantılı dağıt.</div>';
+  }
+
+  document.getElementById('hedef-sapma').innerHTML = sapmalar || '<div class="small">Henüz varlık yok.</div>';
+  document.getElementById('hedef-oneri').innerHTML = (budgetOneri||öneriler) || '<div class="small">Sapma yok.</div>';
+}
+
+function hesaplaHedefYil(hedef, aylik, zam, getiri) {
+  let t = totDegerTL(); // mevcut portföy değerinden başla
+  let ay = aylik;
+  const mg = Math.pow(1 + getiri/100, 1/12) - 1;
+  for (let y = 0; y < 40; y++) {
+    for (let m = 0; m < 12; m++) { t = t*(1+mg) + ay; }
+    ay *= (1 + zam/100);
+    if (t >= hedef) return y + 1;
+  }
+  return null; // 40 yılda ulaşılamadı
+}
+</script>
+</body>
+</html>
